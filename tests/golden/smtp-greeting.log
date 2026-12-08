@@ -1,0 +1,10 @@
+  S: 421 4.3.2 too busy
+outcome: NotSent Rejected(greeting,421 4.3.2 too busy) transient=true
+ok 421 greeting is transient
+  S: 554 5.7.1 no service for you
+  C: QUIT
+  S: 221 2.0.0 bye
+outcome: NotSent Rejected(greeting,554 5.7.1 no service for you) transient=false
+ok 554 greeting is permanent
+outcome: NotSent Unreachable(smtp.test:587: connection refused (test)) transient=true
+ok a refused connection is transient

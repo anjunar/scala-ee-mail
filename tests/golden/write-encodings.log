@@ -1,0 +1,65 @@
+ascii: 7bit
+| short ASCII lines
+| only
+ok ascii read back
+ok lines end in CRLF
+ok no line longer than 998 octets
+ok header lines folded at 78
+long-line: quoted-printable
+| xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx=
+| xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx=
+| xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx=
+| xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx=
+| xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx=
+| xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx=
+| xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx=
+| xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx=
+| xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx=
+| xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx=
+| xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx=
+| xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx=
+| xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx=
+| xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx=
+| xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx=
+| xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+ok long-line read back
+ok lines end in CRLF
+ok no line longer than 998 octets
+ok header lines folded at 78
+few-umlauts: quoted-printable
+| Mostly ASCII with one =C3=BC in it.
+ok few-umlauts read back
+ok lines end in CRLF
+ok no line longer than 998 octets
+ok header lines folded at 78
+many-8bit: base64
+| 5pel5pys6Kqe44Gu44OG44Kt44K544OI44CB44G744Go44KT44Gp44GM6Z2eQVNDSUnmloflrZfj
+| gafjgZnjgIINCg==
+ok many-8bit read back
+ok lines end in CRLF
+ok no line longer than 998 octets
+ok header lines folded at 78
+lone-dot: 7bit
+| line
+| .
+| From here on
+ok lone-dot read back
+ok lines end in CRLF
+ok no line longer than 998 octets
+ok header lines folded at 78
+trailing-ws: 7bit
+| trailing space 
+| and tab\t
+ok trailing-ws read back
+ok lines end in CRLF
+ok no line longer than 998 octets
+ok header lines folded at 78
+cr-lf-mix: 7bit
+| a
+| b
+| c
+| d
+ok cr-lf-mix read back
+ok lines end in CRLF
+ok no line longer than 998 octets
+ok header lines folded at 78

@@ -1,0 +1,2 @@
+[per-platform]
+default mechanisms: OAUTHBEARER, XOAUTH2, SCRAM-SHA-256, PLAIN, LOGIN

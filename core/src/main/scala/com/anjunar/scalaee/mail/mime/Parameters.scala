@@ -136,7 +136,7 @@ object Parameters:
             val q1 = v.indexOf('\''); val q2 = if q1 >= 0 then v.indexOf('\'', q1 + 1) else -1
             if q1 >= 0 && q2 > q1 then { charset = if q1 > 0 then v.substring(0, q1) else charset; v = v.substring(q2 + 1) }
           percent(v, bytes)
-        else bytes.writeBytes(value.getBytes(StandardCharsets.UTF_8))
+        else { val b = value.getBytes(StandardCharsets.UTF_8); bytes.write(b, 0, b.length) }
       }
       base -> cs.decode(bytes.toByteArray, 0, bytes.size, if charset.isEmpty then "us-ascii" else charset)._1
     }
@@ -152,7 +152,7 @@ object Parameters:
         out.write(hex(i + 1) * 16 + hex(i + 2)); i += 3
       else
         val b = String.valueOf(c).getBytes(StandardCharsets.UTF_8)
-        out.writeBytes(b); i += 1
+        out.write(b, 0, b.length); i += 1
 
   // --- Writing (docs/ARCHITECTURE.md 6.3) ----------------------------------------------------------------------------
 
@@ -164,15 +164,17 @@ object Parameters:
   private val hex = "0123456789ABCDEF"
 
   /** One parameter as the pieces of a header, each `name=value` and at most about 70 characters where the value allows:
-    * a token as it is, other ASCII as a quoted string, a value beyond ASCII or longer than 60 characters as RFC 2231's
-    * `name*=UTF-8''…` in percent encoding, continued over `name*0*`, `name*1*` … when long. A line break in the value
-    * is refused.
+    * a token as it is, other ASCII as a quoted string, a value beyond ASCII, longer than 60 characters or with `=?` as
+    * RFC 2231's `name*=UTF-8''…` in percent encoding, continued over `name*0*`, `name*1*` … when long. A line break
+    * in the value is refused.
     */
   def encode(name: String, value: String): Vector[String] =
     if !isToken(name) then com.anjunar.scalaee.mail.MailException.invalid("parameter name", name)
-    if value.exists(c => c == '\r' || c == '\n' || c == 0) then com.anjunar.scalaee.mail.MailException.invalid(s"parameter $name", "line break")
+    if value.exists(c => c == '\r' || c == '\n' || c == 0) then com.anjunar.scalaee.mail.MailException.invalid(s"$name parameter", "line break")
     val ascii = value.forall(c => c >= ' ' && c < 0x7f)
-    if ascii && value.length <= 60 then
+    // A quoted value with `=?` would be read as an encoded word by readers that decode them in quotes (Outlook writes
+    // them there, and this library's reader decodes them, 5.3), so it is written in RFC 2231's form.
+    if ascii && value.length <= 60 && !value.contains("=?") then
       if isToken(value) then Vector(s"$name=$value")
       else Vector(s"$name=\"" + value.replace("\\", "\\\\").replace("\"", "\\\"") + "\"")
     else

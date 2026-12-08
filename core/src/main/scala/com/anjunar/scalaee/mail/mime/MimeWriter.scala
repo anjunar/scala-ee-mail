@@ -75,12 +75,16 @@ object MimeWriter:
     headers.foreach(out.text)
     out.ascii("\r\n")
     out.bytes(content)
-    out.ascii("\r\n")
+    // The message ends with a line break; a text that ends with one keeps it as its own (6.4).
+    if content.nonEmpty && !endsWithCrlf(content) then out.ascii("\r\n")
     out.result
 
   // --- Entities (6.2, 6.4) -------------------------------------------------------------------------------------------
 
-  /** An entity's header lines (folded, each ending in CRLF) and its content (without a line break at its end). */
+  /** An entity's header lines (folded, each ending in CRLF) and its content. A text keeps the line break at its end as
+    * its own (in a multipart the CRLF before the delimiter is the delimiter's, RFC 2046 5.1.1); every other content ends
+    * without one.
+    */
   private def entity(body: Body, options: WriteOptions, utf8: Boolean): (Vector[String], Array[Byte]) = body match
     case null => MailException.invalid("body", "null")
 
@@ -218,8 +222,10 @@ object MimeWriter:
       i += 1
     out.result
 
+  private def endsWithCrlf(b: Array[Byte]): Boolean = b.length >= 2 && b(b.length - 2) == '\r' && b(b.length - 1) == '\n'
+
   private def stripFinalCrlf(b: Array[Byte]): Array[Byte] =
-    if b.length >= 2 && b(b.length - 2) == '\r' && b(b.length - 1) == '\n' then java.util.Arrays.copyOf(b, b.length - 2) else b
+    if endsWithCrlf(b) then java.util.Arrays.copyOf(b, b.length - 2) else b
 
   private val tokenChars = "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ"
 

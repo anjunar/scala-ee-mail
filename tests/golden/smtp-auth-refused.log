@@ -1,0 +1,53 @@
+  S: 220 mx.test ESMTP test kit
+  C: EHLO [127.0.0.1]
+  S: 250-mx.test greets [127.0.0.1]
+  S: 250-PIPELINING
+  S: 250-SIZE 10485760
+  S: 250-8BITMIME
+  S: 250-SMTPUTF8
+  S: 250-ENHANCEDSTATUSCODES
+  S: 250 STARTTLS
+  C: STARTTLS
+  S: 220 2.0.0 ready to start TLS
+  C: EHLO [127.0.0.1]
+  S: 250-mx.test greets [127.0.0.1]
+  S: 250-PIPELINING
+  S: 250-SIZE 10485760
+  S: 250-8BITMIME
+  S: 250-SMTPUTF8
+  S: 250-ENHANCEDSTATUSCODES
+  S: 250 AUTH PLAIN
+  C: AUTH PLAIN ***
+  S: 535 5.7.8 authentication credentials invalid
+  C: QUIT
+  S: 221 2.0.0 bye
+outcome: NotSent AuthFailed(Some(535 5.7.8 authentication credentials invalid),PLAIN refused) transient=false
+ok a wrong password is permanent
+ok nothing arrived
+  S: 220 mx.test ESMTP test kit
+  C: EHLO [127.0.0.1]
+  S: 250-mx.test greets [127.0.0.1]
+  S: 250-PIPELINING
+  S: 250-SIZE 10485760
+  S: 250-8BITMIME
+  S: 250-SMTPUTF8
+  S: 250-ENHANCEDSTATUSCODES
+  S: 250 STARTTLS
+  C: STARTTLS
+  S: 220 2.0.0 ready to start TLS
+  C: EHLO [127.0.0.1]
+  S: 250-mx.test greets [127.0.0.1]
+  S: 250-PIPELINING
+  S: 250-SIZE 10485760
+  S: 250-8BITMIME
+  S: 250-SMTPUTF8
+  S: 250-ENHANCEDSTATUSCODES
+  S: 250 AUTH SCRAM-SHA-256
+  C: AUTH SCRAM-SHA-256 ***
+  S: 334 cj1BQUVDQXdRRkJnY0lDUW9MREEwT0R4QVJ0ZXN0a2l0LXNlcnZlci1ub25jZSxzPUF3b1JHQjhtTFRRN1FrbFFWMTVsYkE9PSxpPTQwOTY=
+  C: ***
+  S: 535 5.7.8 authentication failed
+  C: QUIT
+  S: 221 2.0.0 bye
+outcome: NotSent AuthFailed(Some(535 5.7.8 authentication failed),SCRAM-SHA-256 refused) transient=false
+ok SCRAM with a wrong password

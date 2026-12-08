@@ -1,0 +1,30 @@
+outlook:
+  subject: Bericht f\u{fc}r M\u{e4}rz
+  from: J\u{fc}rgen <j@x.de>
+  part multipart/mixed charset=us-ascii
+    part text/plain charset=iso-8859-1
+      text: Gr\u{fc}\u{df}e aus K\u{f6}ln
+    part application/pdf filename=\u{dc}bersicht.pdf charset=us-ascii
+      bytes: 9
+  defects: 
+flowed:
+  subject: <none>
+  from: a@b.c
+  part text/plain charset=utf-8
+    text: Ein langer Absatz, der um=\ngebrochen wurdeund weitergeht.\n> zitiertweiter\n\n
+  defects: 
+no-final-boundary:
+  subject: <none>
+  from: a@b.c
+  part multipart/alternative charset=us-ascii
+    part text/plain charset=us-ascii
+      text: plain
+    part text/html charset=us-ascii
+      text: <p>html</p>\r\n
+  defects: MissingCloseDelimiter()
+lf-only:
+  subject: LF only
+  from: a@b.c
+  part text/plain charset=utf-8
+    text: Zeile 1\nZeile 2\n
+  defects: 

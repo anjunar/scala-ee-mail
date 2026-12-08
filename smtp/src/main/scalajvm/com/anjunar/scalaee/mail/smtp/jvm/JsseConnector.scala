@@ -71,7 +71,7 @@ final class JsseConnector(
     try s.close()
     catch case _: IOException => ()
 
-private[jvm] object JsseConnector:
+private[jvm] object Jsse:
   /** The write watchdog: one daemon thread for every connection of the JVM. */
   val watchdog: ScheduledThreadPoolExecutor =
     val e = ScheduledThreadPoolExecutor(1, new ThreadFactory:
@@ -106,8 +106,8 @@ private final class JsseConnection(plain: Socket, host: String, port: Int, sslCo
       case e: IOException            => throw SmtpException(SmtpFailure.ConnectionLost("", s"${e.getClass.getSimpleName}: ${e.getMessage}"))
 
   def write(buffer: Array[Byte], offset: Int, length: Int, timeoutMillis: Int): Unit =
-    val s     = socket
-    val watch = JsseConnector.watchdog.schedule((() => { timedOut = true; close() }): Runnable, timeoutMillis.toLong, TimeUnit.MILLISECONDS)
+    // The TCP socket under TLS: closing the TLS socket would try to send close_notify while the write holds its lock.
+    val watch = Jsse.watchdog.schedule((() => { timedOut = true; abort() }): Runnable, timeoutMillis.toLong, TimeUnit.MILLISECONDS)
     try
       out.write(buffer, offset, length)
       out.flush()
@@ -141,7 +141,7 @@ private final class JsseConnection(plain: Socket, host: String, port: Int, sslCo
       case e: SmtpException          => throw e
       case _: SocketTimeoutException => throw SmtpException(SmtpFailure.Timeout("TLS"))
       case e: IOException =>
-        throw SmtpException(SmtpFailure.Tls(String.valueOf(e.getMessage), JsseConnector.isTrustFailure(e)))
+        throw SmtpException(SmtpFailure.Tls(String.valueOf(e.getMessage), Jsse.isTrustFailure(e)))
 
   def tls: Option[TlsInfo] = info
 
@@ -153,4 +153,8 @@ private final class JsseConnection(plain: Socket, host: String, port: Int, sslCo
 
   def close(): Unit =
     try socket.close()
+    catch case _: IOException => ()
+
+  private def abort(): Unit =
+    try plain.close()
     catch case _: IOException => ()

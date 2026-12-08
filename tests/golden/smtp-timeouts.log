@@ -1,0 +1,193 @@
+stall at greeting:
+outcome: NotSent Timeout(greeting) transient=true
+ok not sent, transient
+stall at EHLO:
+  S: 220 mx.test ESMTP test kit
+  C: EHLO [127.0.0.1]
+outcome: NotSent Timeout(EHLO) transient=true
+ok not sent, transient
+stall at AUTH:
+  S: 220 mx.test ESMTP test kit
+  C: EHLO [127.0.0.1]
+  S: 250-mx.test greets [127.0.0.1]
+  S: 250-PIPELINING
+  S: 250-SIZE 10485760
+  S: 250-8BITMIME
+  S: 250-SMTPUTF8
+  S: 250-ENHANCEDSTATUSCODES
+  S: 250 STARTTLS
+  C: STARTTLS
+  S: 220 2.0.0 ready to start TLS
+  C: EHLO [127.0.0.1]
+  S: 250-mx.test greets [127.0.0.1]
+  S: 250-PIPELINING
+  S: 250-SIZE 10485760
+  S: 250-8BITMIME
+  S: 250-SMTPUTF8
+  S: 250-ENHANCEDSTATUSCODES
+  S: 250 AUTH PLAIN LOGIN SCRAM-SHA-256 XOAUTH2 OAUTHBEARER
+  C: AUTH SCRAM-SHA-256 ***
+outcome: NotSent Timeout(AUTH) transient=true
+ok not sent, transient
+stall at MAIL:
+  S: 220 mx.test ESMTP test kit
+  C: EHLO [127.0.0.1]
+  S: 250-mx.test greets [127.0.0.1]
+  S: 250-PIPELINING
+  S: 250-SIZE 10485760
+  S: 250-8BITMIME
+  S: 250-SMTPUTF8
+  S: 250-ENHANCEDSTATUSCODES
+  S: 250 STARTTLS
+  C: STARTTLS
+  S: 220 2.0.0 ready to start TLS
+  C: EHLO [127.0.0.1]
+  S: 250-mx.test greets [127.0.0.1]
+  S: 250-PIPELINING
+  S: 250-SIZE 10485760
+  S: 250-8BITMIME
+  S: 250-SMTPUTF8
+  S: 250-ENHANCEDSTATUSCODES
+  S: 250 AUTH PLAIN LOGIN SCRAM-SHA-256 XOAUTH2 OAUTHBEARER
+  C: AUTH SCRAM-SHA-256 ***
+  S: 334 cj1BQUVDQXdRRkJnY0lDUW9MREEwT0R4QVJ0ZXN0a2l0LXNlcnZlci1ub25jZSxzPUF3b1JHQjhtTFRRN1FrbFFWMTVsYkE9PSxpPTQwOTY=
+  C: ***
+  S: 334 dj1VYVNNTWh4eExUeUkrNzVtSlNiKy92VTlzWlBpZ0F6Y3NQMExuelR5cXNZPQ==
+  C: ***
+  S: 235 2.7.0 authentication successful
+  C: MAIL FROM:<noreply@anjunar.example> SIZE=551
+  C: RCPT TO:<ada@example.org>
+outcome: NotSent Timeout(MAIL) transient=true
+ok not sent, transient
+stall at RCPT:
+  S: 220 mx.test ESMTP test kit
+  C: EHLO [127.0.0.1]
+  S: 250-mx.test greets [127.0.0.1]
+  S: 250-PIPELINING
+  S: 250-SIZE 10485760
+  S: 250-8BITMIME
+  S: 250-SMTPUTF8
+  S: 250-ENHANCEDSTATUSCODES
+  S: 250 STARTTLS
+  C: STARTTLS
+  S: 220 2.0.0 ready to start TLS
+  C: EHLO [127.0.0.1]
+  S: 250-mx.test greets [127.0.0.1]
+  S: 250-PIPELINING
+  S: 250-SIZE 10485760
+  S: 250-8BITMIME
+  S: 250-SMTPUTF8
+  S: 250-ENHANCEDSTATUSCODES
+  S: 250 AUTH PLAIN LOGIN SCRAM-SHA-256 XOAUTH2 OAUTHBEARER
+  C: AUTH SCRAM-SHA-256 ***
+  S: 334 cj1BQUVDQXdRRkJnY0lDUW9MREEwT0R4QVJ0ZXN0a2l0LXNlcnZlci1ub25jZSxzPUF3b1JHQjhtTFRRN1FrbFFWMTVsYkE9PSxpPTQwOTY=
+  C: ***
+  S: 334 dj1VYVNNTWh4eExUeUkrNzVtSlNiKy92VTlzWlBpZ0F6Y3NQMExuelR5cXNZPQ==
+  C: ***
+  S: 235 2.7.0 authentication successful
+  C: MAIL FROM:<noreply@anjunar.example> SIZE=551
+  C: RCPT TO:<ada@example.org>
+  S: 250 2.1.0 sender OK
+outcome: NotSent Timeout(RCPT) transient=true
+ok not sent, transient
+stall at DATA:
+  S: 220 mx.test ESMTP test kit
+  C: EHLO [127.0.0.1]
+  S: 250-mx.test greets [127.0.0.1]
+  S: 250-PIPELINING
+  S: 250-SIZE 10485760
+  S: 250-8BITMIME
+  S: 250-SMTPUTF8
+  S: 250-ENHANCEDSTATUSCODES
+  S: 250 STARTTLS
+  C: STARTTLS
+  S: 220 2.0.0 ready to start TLS
+  C: EHLO [127.0.0.1]
+  S: 250-mx.test greets [127.0.0.1]
+  S: 250-PIPELINING
+  S: 250-SIZE 10485760
+  S: 250-8BITMIME
+  S: 250-SMTPUTF8
+  S: 250-ENHANCEDSTATUSCODES
+  S: 250 AUTH PLAIN LOGIN SCRAM-SHA-256 XOAUTH2 OAUTHBEARER
+  C: AUTH SCRAM-SHA-256 ***
+  S: 334 cj1BQUVDQXdRRkJnY0lDUW9MREEwT0R4QVJ0ZXN0a2l0LXNlcnZlci1ub25jZSxzPUF3b1JHQjhtTFRRN1FrbFFWMTVsYkE9PSxpPTQwOTY=
+  C: ***
+  S: 334 dj1VYVNNTWh4eExUeUkrNzVtSlNiKy92VTlzWlBpZ0F6Y3NQMExuelR5cXNZPQ==
+  C: ***
+  S: 235 2.7.0 authentication successful
+  C: MAIL FROM:<noreply@anjunar.example> SIZE=551
+  C: RCPT TO:<ada@example.org>
+  S: 250 2.1.0 sender OK
+  S: 250 2.1.5 recipient OK
+  C: DATA
+outcome: NotSent Timeout(DATA) transient=true
+ok not sent, transient
+stall at end of data:
+  S: 220 mx.test ESMTP test kit
+  C: EHLO [127.0.0.1]
+  S: 250-mx.test greets [127.0.0.1]
+  S: 250-PIPELINING
+  S: 250-SIZE 10485760
+  S: 250-8BITMIME
+  S: 250-SMTPUTF8
+  S: 250-ENHANCEDSTATUSCODES
+  S: 250 STARTTLS
+  C: STARTTLS
+  S: 220 2.0.0 ready to start TLS
+  C: EHLO [127.0.0.1]
+  S: 250-mx.test greets [127.0.0.1]
+  S: 250-PIPELINING
+  S: 250-SIZE 10485760
+  S: 250-8BITMIME
+  S: 250-SMTPUTF8
+  S: 250-ENHANCEDSTATUSCODES
+  S: 250 AUTH PLAIN LOGIN SCRAM-SHA-256 XOAUTH2 OAUTHBEARER
+  C: AUTH SCRAM-SHA-256 ***
+  S: 334 cj1BQUVDQXdRRkJnY0lDUW9MREEwT0R4QVJ0ZXN0a2l0LXNlcnZlci1ub25jZSxzPUF3b1JHQjhtTFRRN1FrbFFWMTVsYkE9PSxpPTQwOTY=
+  C: ***
+  S: 334 dj1VYVNNTWh4eExUeUkrNzVtSlNiKy92VTlzWlBpZ0F6Y3NQMExuelR5cXNZPQ==
+  C: ***
+  S: 235 2.7.0 authentication successful
+  C: MAIL FROM:<noreply@anjunar.example> SIZE=551
+  C: RCPT TO:<ada@example.org>
+  S: 250 2.1.0 sender OK
+  S: 250 2.1.5 recipient OK
+  C: DATA
+  S: 354 end data with <CR><LF>.<CR><LF>
+outcome: Unknown Timeout(end of data)
+ok unknown: the server may have it
+deaf after DATA:
+  S: 220 mx.test ESMTP test kit
+  C: EHLO [127.0.0.1]
+  S: 250-mx.test greets [127.0.0.1]
+  S: 250-PIPELINING
+  S: 250-SIZE 10485760
+  S: 250-8BITMIME
+  S: 250-SMTPUTF8
+  S: 250-ENHANCEDSTATUSCODES
+  S: 250 STARTTLS
+  C: STARTTLS
+  S: 220 2.0.0 ready to start TLS
+  C: EHLO [127.0.0.1]
+  S: 250-mx.test greets [127.0.0.1]
+  S: 250-PIPELINING
+  S: 250-SIZE 10485760
+  S: 250-8BITMIME
+  S: 250-SMTPUTF8
+  S: 250-ENHANCEDSTATUSCODES
+  S: 250 AUTH PLAIN LOGIN SCRAM-SHA-256 XOAUTH2 OAUTHBEARER
+  C: AUTH SCRAM-SHA-256 ***
+  S: 334 cj1BQUVDQXdRRkJnY0lDUW9MREEwT0R4QVJ0ZXN0a2l0LXNlcnZlci1ub25jZSxzPUF3b1JHQjhtTFRRN1FrbFFWMTVsYkE9PSxpPTQwOTY=
+  C: ***
+  S: 334 dj1VYVNNTWh4eExUeUkrNzVtSlNiKy92VTlzWlBpZ0F6Y3NQMExuelR5cXNZPQ==
+  C: ***
+  S: 235 2.7.0 authentication successful
+  C: MAIL FROM:<noreply@anjunar.example> SIZE=551
+  C: RCPT TO:<ada@example.org>
+  S: 250 2.1.0 sender OK
+  S: 250 2.1.5 recipient OK
+  C: DATA
+  S: 354 end data with <CR><LF>.<CR><LF>
+outcome: NotSent Timeout(message) transient=true
+ok the message's write timed out before its end: not sent

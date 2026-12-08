@@ -1,0 +1,6 @@
+date: Some(MailTime(1796720400000,60))
+messageId: <mxegxpc0.6FyS2X3wn3y0cWWO@anjunar.example>
+ok prepared twice is the same
+ok written with the prepared identifier
+given messageId: <abc@host.example>
+with messageIdDomain: <mxegxpc0.6FyS2X3wn3y0cWWO@mail.anjunar.example>

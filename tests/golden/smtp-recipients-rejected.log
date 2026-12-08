@@ -1,0 +1,112 @@
+  S: 220 mx.test ESMTP test kit
+  C: EHLO [127.0.0.1]
+  S: 250-mx.test greets [127.0.0.1]
+  S: 250-PIPELINING
+  S: 250-SIZE 10485760
+  S: 250-8BITMIME
+  S: 250-SMTPUTF8
+  S: 250-ENHANCEDSTATUSCODES
+  S: 250 STARTTLS
+  C: STARTTLS
+  S: 220 2.0.0 ready to start TLS
+  C: EHLO [127.0.0.1]
+  S: 250-mx.test greets [127.0.0.1]
+  S: 250-PIPELINING
+  S: 250-SIZE 10485760
+  S: 250-8BITMIME
+  S: 250-SMTPUTF8
+  S: 250-ENHANCEDSTATUSCODES
+  S: 250 AUTH PLAIN LOGIN SCRAM-SHA-256 XOAUTH2 OAUTHBEARER
+  C: AUTH SCRAM-SHA-256 ***
+  S: 334 cj1BQUVDQXdRRkJnY0lDUW9MREEwT0R4QVJ0ZXN0a2l0LXNlcnZlci1ub25jZSxzPUF3b1JHQjhtTFRRN1FrbFFWMTVsYkE9PSxpPTQwOTY=
+  C: ***
+  S: 334 dj1VYVNNTWh4eExUeUkrNzVtSlNiKy92VTlzWlBpZ0F6Y3NQMExuelR5cXNZPQ==
+  C: ***
+  S: 235 2.7.0 authentication successful
+  C: MAIL FROM:<noreply@anjunar.example> SIZE=589
+  C: RCPT TO:<ada@example.org>
+  C: RCPT TO:<nobody@example.org>
+  C: RCPT TO:<busy@example.org>
+  S: 250 2.1.0 sender OK
+  S: 250 2.1.5 recipient OK
+  S: 550 5.1.1 no such user
+  S: 452 4.2.2 mailbox full
+  C: QUIT
+  S: 221 2.0.0 bye
+outcome: NotSent RecipientsRejected(Vector((nobody@example.org,550 5.1.1 no such user), (busy@example.org,452 4.2.2 mailbox full))) transient=false
+ok one refused recipient sends nothing
+ok nothing arrived
+  S: 220 mx.test ESMTP test kit
+  C: EHLO [127.0.0.1]
+  S: 250-mx.test greets [127.0.0.1]
+  S: 250-PIPELINING
+  S: 250-SIZE 10485760
+  S: 250-8BITMIME
+  S: 250-SMTPUTF8
+  S: 250-ENHANCEDSTATUSCODES
+  S: 250 STARTTLS
+  C: STARTTLS
+  S: 220 2.0.0 ready to start TLS
+  C: EHLO [127.0.0.1]
+  S: 250-mx.test greets [127.0.0.1]
+  S: 250-PIPELINING
+  S: 250-SIZE 10485760
+  S: 250-8BITMIME
+  S: 250-SMTPUTF8
+  S: 250-ENHANCEDSTATUSCODES
+  S: 250 AUTH PLAIN LOGIN SCRAM-SHA-256 XOAUTH2 OAUTHBEARER
+  C: AUTH SCRAM-SHA-256 ***
+  S: 334 cj1BQUVDQXdRRkJnY0lDUW9MREEwT0R4QVJ0ZXN0a2l0LXNlcnZlci1ub25jZSxzPUF3b1JHQjhtTFRRN1FrbFFWMTVsYkE9PSxpPTQwOTY=
+  C: ***
+  S: 334 dj1VYVNNTWh4eExUeUkrNzVtSlNiKy92VTlzWlBpZ0F6Y3NQMExuelR5cXNZPQ==
+  C: ***
+  S: 235 2.7.0 authentication successful
+  C: MAIL FROM:<noreply@anjunar.example> SIZE=589
+  C: RCPT TO:<ada@example.org>
+  C: RCPT TO:<nobody@example.org>
+  C: RCPT TO:<busy@example.org>
+  S: 250 2.1.0 sender OK
+  S: 250 2.1.5 recipient OK
+  S: 550 5.1.1 no such user
+  S: 452 4.2.2 mailbox full
+  C: DATA
+  S: 354 end data with <CR><LF>.<CR><LF>
+  S: 250 2.0.0 OK: queued
+  C: QUIT
+  S: 221 2.0.0 bye
+outcome: Accepted <mxegxpc0.6FyS2X3wn3y0cWWO@anjunar.example> (250 2.0.0 OK: queued) rejected: nobody@example.org (550 5.1.1 no such user), busy@example.org (452 4.2.2 mailbox full)
+received: from=<noreply@anjunar.example> to=<ada@example.org> params=SIZE=589 tls=true user=ada@example.org octets=589 bareLineEnds=0
+ok sendPartial: accepted for the rest
+  S: 220 mx.test ESMTP test kit
+  C: EHLO [127.0.0.1]
+  S: 250-mx.test greets [127.0.0.1]
+  S: 250-PIPELINING
+  S: 250-SIZE 10485760
+  S: 250-8BITMIME
+  S: 250-SMTPUTF8
+  S: 250-ENHANCEDSTATUSCODES
+  S: 250 STARTTLS
+  C: STARTTLS
+  S: 220 2.0.0 ready to start TLS
+  C: EHLO [127.0.0.1]
+  S: 250-mx.test greets [127.0.0.1]
+  S: 250-PIPELINING
+  S: 250-SIZE 10485760
+  S: 250-8BITMIME
+  S: 250-SMTPUTF8
+  S: 250-ENHANCEDSTATUSCODES
+  S: 250 AUTH PLAIN LOGIN SCRAM-SHA-256 XOAUTH2 OAUTHBEARER
+  C: AUTH SCRAM-SHA-256 ***
+  S: 334 cj1BQUVDQXdRRkJnY0lDUW9MREEwT0R4QVJ0ZXN0a2l0LXNlcnZlci1ub25jZSxzPUF3b1JHQjhtTFRRN1FrbFFWMTVsYkE9PSxpPTQwOTY=
+  C: ***
+  S: 334 dj1VYVNNTWh4eExUeUkrNzVtSlNiKy92VTlzWlBpZ0F6Y3NQMExuelR5cXNZPQ==
+  C: ***
+  S: 235 2.7.0 authentication successful
+  C: MAIL FROM:<noreply@anjunar.example> SIZE=551
+  C: RCPT TO:<ada@example.org>
+  S: 250 2.1.0 sender OK
+  S: 450 4.2.0 try later
+  C: QUIT
+  S: 221 2.0.0 bye
+outcome: NotSent RecipientsRejected(Vector((Ada Lovelace <ada@example.org>,450 4.2.0 try later))) transient=true
+ok every recipient refused, transient

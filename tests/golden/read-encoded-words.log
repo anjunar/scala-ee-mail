@@ -1,0 +1,11 @@
+=?UTF-8?B?R3LDvMOfZQ==?= -> Gr\u{fc}\u{df}e
+=?iso-8859-1?Q?Gr=FC=DFe_aus_K=F6ln?= -> Gr\u{fc}\u{df}e aus K\u{f6}ln
+=?utf-8?Q?Gr=C3?= =?utf-8?Q?=BC=C3=9Fe?= -> Gr\u{fc}\u{df}e
+a =?utf-8?q?b?=  =?utf-8?q?c?= d -> a bc d
+=?utf-8*de?q?x?= -> x
+no =?word -> no =?word
+=?utf-7?Q?+AOQ-?= -> \u{e4}
+Gr\u{fc}\u{df}e -> =?UTF-8?B?R3LDvMOfZQ==?=
+\u{65e5}\u{672c}\u{8a9e} -> =?UTF-8?B?5pel5pys6Kqe?=
+aaaaaaaaaaaaaaaaaaaa -> =?UTF-8?Q?aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa?= =?UTF-8?Q?aaaaaaaaaaaaaaaaa?=
+plain -> =?UTF-8?Q?plain?=

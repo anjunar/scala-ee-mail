@@ -1,0 +1,13 @@
+PLAIN: \u{0}user\u{0}pencil
+LOGIN initial: none
+LOGIN 1: user
+LOGIN 2: pencil
+XOAUTH2: user=ada@example.org\u{1}auth=Bearer ya29.token\u{1}\u{1}
+OAUTHBEARER: n,a=ada@example.org,\u{1}host=smtp.example.org\u{1}port=587\u{1}auth=Bearer ya29.token\u{1}\u{1}
+OAUTHBEARER after an error: 01
+SCRAM-SHA-256 with counting nonce: n,,n=user,r=AAECAwQFBgcICQoLDA0ODxAR
+saslName: a=3Db=2Cc
+toString: Password(user, ***) Token(ada@example.org, ***)
+refused by PLAIN: the user name holds a control character the mechanism cannot carry
+refused by PLAIN: the password holds a control character the mechanism cannot carry
+refused by XOAUTH2: the token holds a control character the mechanism cannot carry

@@ -1,0 +1,25 @@
+| Subject: plain ASCII
+ok read back: plain ASCII
+ok encoded words at most 75 characters
+| Subject: =?UTF-8?B?R3LDvMOfZQ==?=
+ok read back: Gr\u{fc}\u{df}e
+ok encoded words at most 75 characters
+| Subject: =?UTF-8?B?5pel5pys6Kqe44Gu44Oh44O844Or44Gu5Lu25ZCN44Gv44Go44Gm44KC6ZW3?=
+|  =?UTF-8?B?44GP44Gq44KL44GT44Go44GM44GC44KK44G+44GZ44Gu44Gn44CB44Ko44Oz?=
+|  =?UTF-8?B?44Kz44O844OJ44GV44KM44Gf5Y2Y6Kqe44Gr5YiG5Ymy44GX44G+44GZ?=
+ok read back: \u{65e5}\u{672c}\u{8a9e}\u{306e}\u{30e1}\u{30fc}\u{30eb}\u{306e}\u{4ef6}\u{540d}\u{306f}\u{3068}\u{3066}\u{3082}\u{9577}\u{304f}\u{306a}\u{308b}\u{3053}\u{3068}\u{304c}\u{3042}\u{308a}\u{307e}\u{3059}\u{306e}\u{3067}\u{3001}\u{30a8}\u{30f3}
+ok encoded words at most 75 characters
+| Subject: =?UTF-8?B?RW1vamkg8J+OiSBhdCB0aGUgZW5kIPCfjok=?=
+ok read back: Emoji \u{1f389} at the end \u{1f389}
+ok encoded words at most 75 characters
+| Subject: =?UTF-8?Q?looks_like_=3D=3Futf-8=3Fq=3Fan=5Fencoded=5Fword=3F=3D_but_is_n?=
+|  =?UTF-8?Q?ot?=
+ok read back: looks like =?utf-8?q?an_encode
+ok encoded words at most 75 characters
+| Subject: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+ok read back: aaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+ok encoded words at most 75 characters
+| Subject: =?UTF-8?Q?mixed:_=C3=84rger_mit_einer_sehr_langen_Betreffzeile,_die_?=
+|  =?UTF-8?Q?=C3=BCber_die_Grenze_von_achtundsiebzig_Zeichen_hinausgeht?=
+ok read back: mixed: \u{c4}rger mit einer sehr la
+ok encoded words at most 75 characters

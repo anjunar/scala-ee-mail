@@ -117,10 +117,11 @@ final class SmtpException(val failure: SmtpFailure) extends RuntimeException(fai
 
 /** The outcome of one submission (docs/ARCHITECTURE.md 8.5), the distinction an application's retry needs. */
 enum Submission:
-  /** The server took responsibility for the message (`250` after its end). `rejected`: recipients the server refused,
+  /** The server took responsibility for the message (`250` after its end). `messageId`: the message's `Message-ID`
+    * (none for a message written elsewhere without one); `rejected`: recipients the server refused,
     * with `sendPartial` only.
     */
-  case Accepted(messageId: String, reply: SmtpReply, rejected: Vector[(Mailbox, SmtpReply)])
+  case Accepted(messageId: Option[String], reply: SmtpReply, rejected: Vector[(Mailbox, SmtpReply)])
 
   /** The server did not accept the message, for certain: nothing was delivered. Trying again is safe;
     * `failure.transient` says whether it may succeed.

@@ -1,0 +1,10 @@
+LOGIN PLAIN SCRAM-SHA-256 password TLS -> SCRAM-SHA-256
+login plain password TLS -> PLAIN
+LOGIN PLAIN password plain -> none
+PLAIN SCRAM-SHA-256 password plain -> SCRAM-SHA-256
+LOGIN password TLS -> LOGIN
+OAUTHBEARER PLAIN XOAUTH2 token TLS -> OAUTHBEARER
+PLAIN XOAUTH2 token TLS -> XOAUTH2
+XOAUTH2 token plain -> none
+PLAIN token TLS -> none
+CRAM-MD5 DIGEST-MD5 password TLS -> none

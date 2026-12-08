@@ -1,0 +1,32 @@
+| Date: Tue, 8 Dec 2026 10:00:00 +0100
+| From: Anjunar <noreply@anjunar.example>
+| To: =?UTF-8?B?SsO8cmdlbiBHcm/Dnw==?= <juergen@example.org>
+| Message-ID: <mxegxpc0.6FyS2X3wn3y0cWWO@anjunar.example>
+| Subject: =?UTF-8?Q?Best=C3=A4tigen_Sie_Ihre_E-Mail-Adresse?=
+| MIME-Version: 1.0
+| Content-Type: multipart/alternative; boundary="=_eQNjeDWNTN6iPQSqmhdR4Ppo"
+| 
+| --=_eQNjeDWNTN6iPQSqmhdR4Ppo
+| Content-Type: text/plain; charset=UTF-8
+| Content-Transfer-Encoding: quoted-printable
+| 
+| Gr=C3=BC=C3=9Fe aus K=C3=B6ln!
+| Bitte best=C3=A4tigen: https://anjunar.example/confirm?token=3Dabc
+| 
+| --=_eQNjeDWNTN6iPQSqmhdR4Ppo
+| Content-Type: text/html; charset=UTF-8
+| Content-Transfer-Encoding: quoted-printable
+| 
+| <p>Gr=C3=BC=C3=9Fe aus <b>K=C3=B6ln</b>!</p>
+| <p><a href=3D"https://anjunar.example/confirm?token=3Dabc">Best=C3=A4tigen<=
+| /a></p>
+| 
+| --=_eQNjeDWNTN6iPQSqmhdR4Ppo--
+ok lines end in CRLF
+ok no line longer than 998 octets
+ok header lines folded at 78
+ok subject read back
+ok plain text read back
+ok HTML read back
+ok To read back
+ok no defects

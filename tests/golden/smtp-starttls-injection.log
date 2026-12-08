@@ -1,0 +1,13 @@
+  S: 220 mx.test ESMTP test kit
+  C: EHLO [127.0.0.1]
+  S: 250-mx.test greets [127.0.0.1]
+  S: 250-PIPELINING
+  S: 250-SIZE 10485760
+  S: 250-8BITMIME
+  S: 250-SMTPUTF8
+  S: 250-ENHANCEDSTATUSCODES
+  S: 250 STARTTLS
+  C: STARTTLS
+  S: 220 ready to start TLS
+outcome: NotSent Protocol(the server sent data after its reply to STARTTLS) transient=false
+ok data after the reply to STARTTLS

@@ -1,0 +1,27 @@
+ada@example.org -> local=ada domain=example.org ascii=true
+Ada Lovelace <ada@example.org> -> name=Ada Lovelace local=ada domain=example.org ascii=true
+"Lovelace, Ada" <ada@example.org> -> name=Lovelace, Ada local=ada domain=example.org ascii=true
+  spaced@example.org   -> local=spaced domain=example.org ascii=true
+"quoted local"@example.org -> local="quoted local" domain=example.org ascii=true
+user@[192.0.2.1] -> local=user domain=[192.0.2.1] ascii=true
+user@[IPv6:2001:db8::1] -> local=user domain=[IPv6:2001:db8::1] ascii=true
+j\u{fc}rgen@b\u{fc}cher.example -> local=j\u{fc}rgen domain=b\u{fc}cher.example ascii=false
+x@sub-domain.example.org -> local=x domain=sub-domain.example.org ascii=true
+no-at-sign -> refused: no '@'
+two@@example.org -> refused: local part is no dot-atom
+a@b@example.org -> refused: local part is no dot-atom
+dot.@example.org -> refused: local part is no dot-atom
+.dot@example.org -> refused: local part is no dot-atom
+do..t@example.org -> refused: local part is no dot-atom
+user@-bad.example -> refused: malformed domain label '-bad'
+user@example..org -> refused: empty label in the domain
+user@[999.1.1.1] -> refused: malformed address literal
+Lovelace, Ada <ada@example.org> -> refused: display name with special characters must be quoted
+ada@example.org, grace@example.org -> refused: local part is no dot-atom
+ada@example.org\r\nBcc: x@y.z -> refused: control characters
+<ada@example.org -> refused: text after '>'
+ada@example.org> -> refused: '>' without '<'
+Ada <ada@example.org> trailing -> refused: text after '>'
+lllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllllll@example.org -> refused: local part longer than 64 octets
+user@dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd.example -> refused: malformed domain label 'dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd'
+ -> refused: empty

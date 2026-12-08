@@ -1,0 +1,14 @@
+"Doe, John" <john@example.org>, =?utf-8?q?J=C3=BCrgen?= <j@x.de>
+  -> Doe, John <john@example.org>
+  -> J\u{fc}rgen <j@x.de>
+team: a@b.c, "q" <q@d.e>;, old@form.org (Old Name)
+  -> a@b.c
+  -> q <q@d.e>
+  -> Old Name <old@form.org>
+<@route.one,@route.two:routed@example.org>, broken, "quoted local"@example.org
+  -> routed@example.org
+  -> broken
+  -> "quoted local"@example.org
+=?iso-8859-1?q?Gr=FC=DFe?= <g@x.de>
+  -> Gr\u{fc}\u{df}e <g@x.de>
+undisclosed-recipients:;

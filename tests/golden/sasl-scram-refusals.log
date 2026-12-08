@@ -1,0 +1,9 @@
+refused a wrong server signature: SCRAM: the server's signature is wrong
+refused success without a server signature: SCRAM: the server reported success without proving that it knows the password
+refused a nonce that does not extend ours: SCRAM: the server's nonce does not extend ours
+refused a nonce equal to ours: SCRAM: the server's nonce does not extend ours
+refused an iteration count below 4096: SCRAM: iteration count 1 (RFC 7677 4: at least 4096)
+refused a server error: SCRAM: unknown-user
+refused an unknown mandatory extension: SCRAM: an extension the client does not know (m=)
+refused a salt that is no base64: SCRAM: the salt is no base64
+refused a token for SCRAM: SCRAM-SHA-256 needs a password

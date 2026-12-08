@@ -1,0 +1,81 @@
+  S: 220 mx.test ESMTP test kit
+  C: EHLO [127.0.0.1]
+  S: 250-mx.test greets [127.0.0.1]
+  S: 250-PIPELINING
+  S: 250-SIZE 10485760
+  S: 250-8BITMIME
+  S: 250-SMTPUTF8
+  S: 250-ENHANCEDSTATUSCODES
+  S: 250 STARTTLS
+  C: STARTTLS
+  S: 220 2.0.0 ready to start TLS
+  C: EHLO [127.0.0.1]
+  S: 250-mx.test greets [127.0.0.1]
+  S: 250-PIPELINING
+  S: 250-SIZE 10485760
+  S: 250-8BITMIME
+  S: 250-SMTPUTF8
+  S: 250-ENHANCEDSTATUSCODES
+  S: 250 AUTH PLAIN LOGIN SCRAM-SHA-256 XOAUTH2 OAUTHBEARER
+  C: AUTH SCRAM-SHA-256 ***
+  S: 334 cj1BQUVDQXdRRkJnY0lDUW9MREEwT0R4QVJ0ZXN0a2l0LXNlcnZlci1ub25jZSxzPUF3b1JHQjhtTFRRN1FrbFFWMTVsYkE9PSxpPTQwOTY=
+  C: ***
+  S: 334 dj1VYVNNTWh4eExUeUkrNzVtSlNiKy92VTlzWlBpZ0F6Y3NQMExuelR5cXNZPQ==
+  C: ***
+  S: 235 2.7.0 authentication successful
+  C: MAIL FROM:<noreply@anjunar.example> SIZE=574
+  C: RCPT TO:<ada@example.org>
+  C: RCPT TO:<grace@example.org>
+  C: RCPT TO:<hidden@example.org>
+  S: 250 2.1.0 sender OK
+  S: 250 2.1.5 recipient OK
+  S: 250 2.1.5 recipient OK
+  S: 250 2.1.5 recipient OK
+  C: DATA
+  S: 354 end data with <CR><LF>.<CR><LF>
+  S: 250 2.0.0 OK: queued
+  C: QUIT
+  S: 221 2.0.0 bye
+outcome: Accepted <mxegxpc0.6FyS2X3wn3y0cWWO@anjunar.example> (250 2.0.0 OK: queued)
+received: from=<noreply@anjunar.example> to=<ada@example.org>,<grace@example.org>,<hidden@example.org> params=SIZE=574 tls=true user=ada@example.org octets=574 bareLineEnds=0
+ok accepted
+ok Bcc only in the envelope
+  S: 220 mx.test ESMTP test kit
+  C: EHLO [127.0.0.1]
+  S: 250-mx.test greets [127.0.0.1]
+  S: 250-SIZE 10485760
+  S: 250-8BITMIME
+  S: 250-SMTPUTF8
+  S: 250-ENHANCEDSTATUSCODES
+  S: 250 STARTTLS
+  C: STARTTLS
+  S: 220 2.0.0 ready to start TLS
+  C: EHLO [127.0.0.1]
+  S: 250-mx.test greets [127.0.0.1]
+  S: 250-SIZE 10485760
+  S: 250-8BITMIME
+  S: 250-SMTPUTF8
+  S: 250-ENHANCEDSTATUSCODES
+  S: 250 AUTH PLAIN LOGIN SCRAM-SHA-256 XOAUTH2 OAUTHBEARER
+  C: AUTH SCRAM-SHA-256 ***
+  S: 334 cj1BQUVDQXdRRkJnY0lDUW9MREEwT0R4QVJ0ZXN0a2l0LXNlcnZlci1ub25jZSxzPUF3b1JHQjhtTFRRN1FrbFFWMTVsYkE9PSxpPTQwOTY=
+  C: ***
+  S: 334 dj1VYVNNTWh4eExUeUkrNzVtSlNiKy92VTlzWlBpZ0F6Y3NQMExuelR5cXNZPQ==
+  C: ***
+  S: 235 2.7.0 authentication successful
+  C: MAIL FROM:<noreply@anjunar.example> SIZE=574
+  S: 250 2.1.0 sender OK
+  C: RCPT TO:<ada@example.org>
+  S: 250 2.1.5 recipient OK
+  C: RCPT TO:<grace@example.org>
+  S: 250 2.1.5 recipient OK
+  C: RCPT TO:<hidden@example.org>
+  S: 250 2.1.5 recipient OK
+  C: DATA
+  S: 354 end data with <CR><LF>.<CR><LF>
+  S: 250 2.0.0 OK: queued
+  C: QUIT
+  S: 221 2.0.0 bye
+outcome: Accepted <mxegxpc0.6FyS2X3wn3y0cWWO@anjunar.example> (250 2.0.0 OK: queued)
+received: from=<noreply@anjunar.example> to=<ada@example.org>,<grace@example.org>,<hidden@example.org> params=SIZE=574 tls=true user=ada@example.org octets=574 bareLineEnds=0
+ok accepted without PIPELINING

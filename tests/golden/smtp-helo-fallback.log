@@ -1,0 +1,26 @@
+  S: 220 mx.test ESMTP test kit
+  C: EHLO [127.0.0.1]
+  S: 502 command not implemented
+  C: HELO [127.0.0.1]
+  S: 250 mx.test
+  C: MAIL FROM:<noreply@anjunar.example>
+  S: 250 2.1.0 sender OK
+  C: RCPT TO:<ada@example.org>
+  S: 250 2.1.5 recipient OK
+  C: DATA
+  S: 354 end data with <CR><LF>.<CR><LF>
+  S: 250 2.0.0 OK: queued
+  C: QUIT
+  S: 221 2.0.0 bye
+outcome: Accepted <mxegxpc0.6FyS2X3wn3y0cWWO@anjunar.example> (250 2.0.0 OK: queued)
+received: from=<noreply@anjunar.example> to=<ada@example.org> params= tls=false user=- octets=551 bareLineEnds=0
+ok HELO after a 502 to EHLO
+  S: 220 mx.test ESMTP test kit
+  C: EHLO [127.0.0.1]
+  S: 502 command not implemented
+  C: HELO [127.0.0.1]
+  S: 250 mx.test
+  C: QUIT
+  S: 221 2.0.0 bye
+outcome: NotSent TlsUnavailable transient=false
+ok HELO cannot do STARTTLS

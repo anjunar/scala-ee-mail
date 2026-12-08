@@ -1,0 +1,15 @@
+outcome: Accepted (no Message-ID) (250 2.0.0 OK: queued)
+| From: a@b.c
+| To: d@e.f
+| Subject: dots
+| 
+| .leading dot
+| ..two dots
+| .
+| bare CR
+| here
+| end
+ok no bare line ends reached the server
+ok received as normalized
+framed: ..a | .. | b | .
+framed empty: .

@@ -10,7 +10,8 @@ import javax.net.ssl.{SSLContext, SSLSocket}
   * connections: this library's `JsseConnector`, Jakarta Mail. Each connection runs in a thread of its own with a
   * session of `server`; `tls` is the server's context for STARTTLS and for `implicitTls` (TLS from the first byte,
   * port 465's way). A [[com.anjunar.scalaee.mail.testkit.Fault.Stall]] keeps the connection open and silent until
-  * the client gives up.
+  * the client gives up; after a [[com.anjunar.scalaee.mail.testkit.Fault.Deaf]] the server reads nothing more, so that a
+  * client's write blocks.
   *
   * {{{
   * Using.resource(SmtpSocketServer(TestSmtpServer(config), Some(TestTls.localhostServer))) { s =>
@@ -77,11 +78,13 @@ final class SmtpSocketServer(server: TestSmtpServer, tls: Option[SSLContext] = S
       var out: OutputStream = socket.getOutputStream
       var open              = true
       var silent            = false
+      var deaf              = false
       def act(actions: Vector[Action]): Unit =
         actions.foreach {
           case Action.Send(b) => if !silent then { out.write(b); out.flush() }
           case Action.Close   => open = false
           case Action.Stall   => silent = true
+          case Action.Deaf    => deaf = true
           case Action.StartTls =>
             socket = handshake(socket)
             in = socket.getInputStream
@@ -91,9 +94,14 @@ final class SmtpSocketServer(server: TestSmtpServer, tls: Option[SSLContext] = S
       act(session.greeting())
       val buffer = new Array[Byte](16384)
       while open do
-        val n = in.read(buffer)
-        if n < 0 then open = false
-        else if !silent then act(session.receive(buffer, 0, n))
+        if deaf then
+          // Reads nothing: the client's writes fill the socket's buffers and block (Fault.Deaf).
+          Thread.sleep(20)
+          if socket.isClosed then open = false
+        else
+          val n = in.read(buffer)
+          if n < 0 then open = false
+          else if !silent then act(session.receive(buffer, 0, n))
     catch case _: IOException => ()
     finally
       try socket.close() catch case _: IOException => ()

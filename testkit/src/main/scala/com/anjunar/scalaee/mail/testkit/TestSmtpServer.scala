@@ -24,6 +24,11 @@ enum Fault:
   /** Closes the connection without a reply. */
   case Drop(at: Step, matching: String = "")
 
+  /** Handles the command as usual, then reads nothing more: the client's writes block until their time-out (on a
+    * socket; in memory the next write fails with a time-out at once).
+    */
+  case Deaf(at: Step, matching: String = "")
+
   /** Sends `bytes` right after its reply to STARTTLS, in the same write (the injection of RFC 3207 6). */
   case InjectAfterStartTls(bytes: String)
 
@@ -110,6 +115,7 @@ enum Action:
   case StartTls
   case Close
   case Stall
+  case Deaf
 
 /** The server's side of one connection (10.2), driven by the bytes of the client: [[greeting]] once, then
   * [[receive]] with whatever arrived. Not thread-safe: one front end drives it.
@@ -221,6 +227,23 @@ final class ServerSession private[testkit] (
         Vector.empty
     }
 
+  /** A [[Fault.Deaf]] for the step of the command just handled. */
+  private def deafAfter(verb: String, arg: String): Unit =
+    val step = verb match
+      case "EHLO" | "HELO" => Some(Step.Ehlo)
+      case "STARTTLS"      => Some(Step.StartTls)
+      case "AUTH"          => Some(Step.Auth)
+      case "MAIL"          => Some(Step.Mail)
+      case "RCPT"          => Some(Step.Rcpt)
+      case "DATA"          => Some(Step.Data)
+      case "RSET"          => Some(Step.Rset)
+      case _               => None
+    val a = arg.toLowerCase
+    if !stalled && !finished && step.exists(s => config.faults.exists { case Fault.Deaf(`s`, m) => a.contains(m.toLowerCase); case _ => false }) then
+      log += "S: (stops reading)"
+      stalled = true
+      out += Action.Deaf
+
   private def resetTransaction(): Unit =
     from = None
     params = Vector.empty
@@ -262,6 +285,7 @@ final class ServerSession private[testkit] (
                 finished = true
                 out += Action.Close
             case _ => reply(s"500 ${enhanced("5.5.2", "command not recognized")}")
+          deafAfter(verb, arg)
 
   private def extensions: Vector[String] =
     val auth = if config.authMechanisms.nonEmpty && (tls || config.authBeforeTls) then Some("AUTH " + config.authMechanisms.mkString(" ")) else None
@@ -536,6 +560,7 @@ private final class MemoryConnection(session: ServerSession, implicitTls: Boolea
   private var closed   = false
   private var stalled  = false
   private var wantsTls = false
+  private var deaf     = false
   private var info: Option[TlsInfo] =
     if implicitTls then Some(MemoryConnection.tlsInfo) else None
 
@@ -548,6 +573,7 @@ private final class MemoryConnection(session: ServerSession, implicitTls: Boolea
       case Action.StartTls => wantsTls = true
       case Action.Close    => closed = true
       case Action.Stall    => stalled = true
+      case Action.Deaf     => deaf = true
     }
 
   def read(buffer: Array[Byte], offset: Int, length: Int, timeoutMillis: Int): Int =
@@ -565,6 +591,7 @@ private final class MemoryConnection(session: ServerSession, implicitTls: Boolea
 
   def write(buffer: Array[Byte], offset: Int, length: Int, timeoutMillis: Int): Unit =
     if closed then throw SmtpException(SmtpFailure.ConnectionLost("", "the server closed the connection"))
+    if deaf then throw SmtpException(SmtpFailure.Timeout(""))
     if !stalled then apply(session.receive(buffer, offset, length))
 
   def startTls(timeoutMillis: Int): TlsInfo =

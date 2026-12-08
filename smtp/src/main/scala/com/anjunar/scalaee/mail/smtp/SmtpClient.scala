@@ -58,9 +58,22 @@ final class SmtpClient(val settings: SmtpSettings, connector: Connector):
       try Right(SmtpSession.establish(settings, wire))
       catch
         case e: SmtpException =>
+          // RFC 5321 4.1.1.10 (and 3.1 for a 554 greeting): a dialogue that is still in step ends with QUIT.
+          if inStep(e.failure) then
+            try
+              wire.command("QUIT", "QUIT")
+              wire.reply("QUIT", math.min(settings.timeouts.read, 10_000))
+            catch case _: SmtpException => ()
           wire.close()
           Left(e.failure)
     }
+
+  /** Whether the server still waits for a command: not after 421, a time-out, a lost connection or a failure of TLS. */
+  private def inStep(f: SmtpFailure): Boolean = f match
+    case SmtpFailure.TlsUnavailable | SmtpFailure.AuthUnavailable(_) => true
+    case SmtpFailure.AuthFailed(Some(r), _)                           => r.code != 421
+    case SmtpFailure.Rejected(_, r)                                   => r.code != 421
+    case _                                                            => false
 
 /** A connection after the greeting, STARTTLS and AUTH (docs/ARCHITECTURE.md 8.4), for one mail after another. */
 final class SmtpSession private (settings: SmtpSettings, wire: Wire, initial: Map[String, String], val mechanism: Option[String]):
@@ -85,7 +98,7 @@ final class SmtpSession private (settings: SmtpSettings, wire: Wire, initial: Ma
       try
         val prepared = MimeWriter.prepare(mail, options)
         val bytes    = MimeWriter.write(prepared, options.copy(utf8Headers = utf8))
-        transaction(Envelope(Some(prepared.from), prepared.recipients), bytes, prepared.messageId.get)
+        transaction(Envelope(Some(prepared.from), prepared.recipients), bytes, prepared.messageId)
       catch case e: MailException => Submission.NotSent(SmtpFailure.InvalidMessage(e.error))
 
   /** Submits a message already written to the envelope (8.7). Its `Message-ID` is read from its header, if any. */
@@ -106,7 +119,7 @@ final class SmtpSession private (settings: SmtpSettings, wire: Wire, initial: Ma
   private def needsUtf8(mail: Mail): Boolean =
     (Seq(mail.from) ++ mail.to ++ mail.cc ++ mail.bcc ++ mail.replyTo ++ mail.sender.toSeq).exists(m => m != null && !m.isAsciiAddress)
 
-  private def transaction(envelope: Envelope, message: Array[Byte], messageId: String): Submission = boundary {
+  private def transaction(envelope: Envelope, message: Array[Byte], messageId: Option[String]): Submission = boundary {
     def refuse(f: SmtpFailure): Nothing = break(Submission.NotSent(f))
     if !open then refuse(SmtpFailure.ConnectionLost("MAIL", "the session is closed"))
     val recipients = envelope.recipients.filter(_ != null).distinctBy(_.address).toVector
@@ -421,8 +434,8 @@ private[smtp] object Wire:
       parts.forall(p => p.nonEmpty && p.length <= 3 && p.forall(c => c >= '0' && c <= '9'))
     if ok then Some(token) else None
 
-  /** The `Message-ID` of a message's header, unfolded; empty if it has none. */
-  def messageIdOf(message: Array[Byte]): String =
+  /** The `Message-ID` of a message's header, unfolded, if it has one. */
+  def messageIdOf(message: Array[Byte]): Option[String] =
     val text  = String(message, 0, math.min(message.length, 65536), ISO_8859_1)
     val lines = Vector.newBuilder[String]
     var from  = 0
@@ -436,11 +449,11 @@ private[smtp] object Wire:
       from = lf + 1
     val ls    = lines.result()
     val start = ls.indexWhere(_.regionMatches(true, 0, "Message-ID:", 0, 11))
-    if start < 0 then ""
+    if start < 0 then None
     else
       val b = new StringBuilder(ls(start).substring(11))
       var k = start + 1
       while k < ls.length && (ls(k).charAt(0) == ' ' || ls(k).charAt(0) == '\t') do
         b.append(ls(k))
         k += 1
-      b.toString.trim
+      Some(b.toString.trim).filter(_.nonEmpty)

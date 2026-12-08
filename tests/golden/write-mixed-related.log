@@ -1,0 +1,82 @@
+| Date: Tue, 8 Dec 2026 10:00:00 +0100
+| From: Anjunar <noreply@anjunar.example>
+| To: Ada Lovelace <ada@example.org>
+| Message-ID: <mxegxpc0.6FyS2X3wn3y0cWWO@anjunar.example>
+| Subject: Report
+| MIME-Version: 1.0
+| Content-Type: multipart/mixed; boundary="=_GWG7dzQhXxrZUIrPQm52XRDM"
+| 
+| --=_GWG7dzQhXxrZUIrPQm52XRDM
+| Content-Type: multipart/related; type="multipart/alternative";
+|  boundary="=_RjpBpcptlzNu6wyGvRfJZRiR"
+| 
+| --=_RjpBpcptlzNu6wyGvRfJZRiR
+| Content-Type: multipart/alternative; boundary="=_eQNjeDWNTN6iPQSqmhdR4Ppo"
+| 
+| --=_eQNjeDWNTN6iPQSqmhdR4Ppo
+| Content-Type: text/plain; charset=UTF-8
+| Content-Transfer-Encoding: 7bit
+| 
+| See the picture.
+| --=_eQNjeDWNTN6iPQSqmhdR4Ppo
+| Content-Type: text/html; charset=UTF-8
+| Content-Transfer-Encoding: 7bit
+| 
+| <p>See <img src="cid:logo@anjunar.example"></p>
+| --=_eQNjeDWNTN6iPQSqmhdR4Ppo--
+| --=_RjpBpcptlzNu6wyGvRfJZRiR
+| Content-Type: image/png; name=logo.png
+| Content-Transfer-Encoding: base64
+| Content-Disposition: inline; filename=logo.png
+| Content-ID: <logo@anjunar.example>
+| 
+| ByZFZIOiweD/Hj1ce5q52PcWNVRzkrHQ7w4tTGuKqcjnBiVEY4KhwN/+HTxbepm41/YVNFNykbDP
+| 7g0sS2qJqMfmBSRDYoGgv979HDtaeZi31vUUM1JxkK/O7QwrSmmIp8blBCNCYYCfvt38GzpZeJe2
+| 1fQTMlFwj67N7AsqSWiHpsXkAyJBYH+evdz7GjlYd5a11PMSMVBvjq3M6wopSGeGpcTjAiFAX36d
+| vNv6GThXdpW00/IRME9ujazL6gkoR2aFpMPiASA/Xn2cu9r5GDdWdZSz0vEQL05tjKvK6QgnRmWE
+| o8LhAB8+XXybutn4FzZVdJOy0fAPLk1si6rJ6AcmRWSDosHg/x49XHuaudj3FjVUc5Kx0O8OLUxr
+| iqnI5wYlRGOCocDf/h08
+| --=_RjpBpcptlzNu6wyGvRfJZRiR--
+| --=_GWG7dzQhXxrZUIrPQm52XRDM
+| Content-Type: application/pdf;
+|  name*0*=UTF-8''%C3%9Cbersicht%20M%C3%A4rz%202026%20%E2%80%93%20sehr%20lange;
+|  name*1*=r%20Dateiname%20f%C3%BCr%20die%20Fortsetzung%20nach%20RFC%20;
+|  name*2*=2231.pdf
+| Content-Transfer-Encoding: base64
+| Content-Disposition: attachment;
+|  filename*0*=UTF-8''%C3%9Cbersicht%20M%C3%A4rz%202026%20%E2%80%93%20sehr%20lange;
+|  filename*1*=r%20Dateiname%20f%C3%BCr%20die%20Fortsetzung%20nach%20RFC%20;
+|  filename*2*=2231.pdf
+| 
+| ByZFZIOiweD/Hj1ce5q52PcWNVRzkrHQ7w4tTGuKqcjnBiVEY4KhwN/+HTxbepm41/YVNFNykbDP
+| 7g0sS2qJqMfmBSRDYoGgv979HDtaeZi31vUUM1JxkK/O7QwrSmmIp8blBCNCYYCfvt38GzpZeJe2
+| 1fQTMlFwj67N7AsqSWiHpsXkAyJBYH+evdz7GjlYd5a11PMSMVBvjq3M6wopSGeGpcTjAiFAX36d
+| vNv6GThXdpW00/IRME9ujazL6gkoR2aFpMPiASA/Xn2cu9r5GDdWdZSz0vEQL05tjKvK6QgnRmWE
+| o8LhAB8+XXybutn4FzZVdJOy0fAPLk1si6rJ6AcmRWSDosHg/x49XHuaudj3FjVUc5Kx0O8OLUxr
+| iqnI5wYlRGOCocDf/h08
+| --=_GWG7dzQhXxrZUIrPQm52XRDM
+| Content-Type: text/plain; charset=us-ascii; name=plain.txt
+| Content-Transfer-Encoding: base64
+| Content-Disposition: attachment; filename=plain.txt
+| 
+| YSxiCjEsMgo=
+| --=_GWG7dzQhXxrZUIrPQm52XRDM--
+ok lines end in CRLF
+ok no line longer than 998 octets
+ok header lines folded at 78
+part multipart/mixed
+  part multipart/related
+    part multipart/alternative
+      part text/plain
+        text: See the picture.
+      part text/html
+        text: <p>See <img src="cid:logo@anjunar.example"></p>
+    part image/png disposition=inline filename=logo.png id=<logo@anjunar.example>
+      bytes: 300
+  part application/pdf disposition=attachment filename=\u{dc}bersicht M\u{e4}rz 2026 \u{2013} sehr langer Dateiname f\u{fc}r die Fortsetzung nach RFC 2231.pdf
+    bytes: 300
+  part text/plain disposition=attachment filename=plain.txt
+    text: a,b\n1,2\n
+ok no defects
+ok attachments
+ok inline image intact

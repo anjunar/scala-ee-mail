@@ -1,0 +1,35 @@
+  S: 220 mx.test ESMTP test kit
+  C: EHLO [127.0.0.1]
+  S: 250-mx.test greets [127.0.0.1]
+  S: 250-PIPELINING
+  S: 250-SIZE 10485760
+  S: 250-8BITMIME
+  S: 250-SMTPUTF8
+  S: 250-ENHANCEDSTATUSCODES
+  S: 250 STARTTLS
+  C: STARTTLS
+  S: 220 2.0.0 ready to start TLS
+  C: EHLO [127.0.0.1]
+  S: 250-mx.test greets [127.0.0.1]
+  S: 250-PIPELINING
+  S: 250-SIZE 10485760
+  S: 250-8BITMIME
+  S: 250-SMTPUTF8
+  S: 250-ENHANCEDSTATUSCODES
+  S: 250 AUTH PLAIN LOGIN
+  C: AUTH PLAIN ***
+  S: 235 2.7.0 authentication successful
+  C: MAIL FROM:<noreply@anjunar.example> SIZE=551
+  C: RCPT TO:<ada@example.org>
+  S: 250 2.1.0 sender OK
+  S: 250 2.1.5 recipient OK
+  C: DATA
+  S: 354 end data with <CR><LF>.<CR><LF>
+  S: 250 2.0.0 OK: queued
+  C: QUIT
+  S: 221 2.0.0 bye
+outcome: Accepted <mxegxpc0.6FyS2X3wn3y0cWWO@anjunar.example> (250 2.0.0 OK: queued)
+received: from=<noreply@anjunar.example> to=<ada@example.org> params=SIZE=551 tls=true user=ada@example.org octets=551 bareLineEnds=0
+ok accepted
+ok the message arrived as written
+ok over TLS, authenticated

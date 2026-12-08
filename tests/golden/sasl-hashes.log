@@ -1,0 +1,8 @@
+ok SHA-256 of 'abc'
+ok SHA-256 of ''
+ok SHA-256 of 448 bits
+ok HMAC-SHA-256 RFC 4231 case 1
+ok HMAC-SHA-256 RFC 4231 case 2
+ok PBKDF2-HMAC-SHA-256 RFC 7914 (c = 1)
+a million 'a': cdc76e5c9914fb9281a1c7e284d73e67f1809a48a497200e046d39ccc7112cd0
+ok constant-time comparison

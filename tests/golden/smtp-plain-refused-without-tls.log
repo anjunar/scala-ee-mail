@@ -1,0 +1,13 @@
+  S: 220 mx.test ESMTP test kit
+  C: EHLO [127.0.0.1]
+  S: 250-mx.test greets [127.0.0.1]
+  S: 250-PIPELINING
+  S: 250-SIZE 10485760
+  S: 250-8BITMIME
+  S: 250-SMTPUTF8
+  S: 250-ENHANCEDSTATUSCODES
+  S: 250 AUTH PLAIN LOGIN
+  C: QUIT
+  S: 221 2.0.0 bye
+outcome: NotSent AuthUnavailable(Vector(PLAIN, LOGIN)) transient=false
+ok no password in plain text

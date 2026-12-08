@@ -1,0 +1,7 @@
+bounce: Accepted (no Message-ID) (250 2.0.0 OK: queued)
+no recipient: NotSent InvalidMessage(Invalid(envelope,no recipient)) transient=false
+a recipient built by hand: NotSent InvalidMessage(Invalid(envelope,a>@b.c: local part is no dot-atom)) transient=false
+raw Message-ID: Accepted <raw@id.example> (250 2.0.0 OK: queued)
+received: from=<> to=ada@example.org
+received: from=<ada@example.org> to=grace@example.org
+invalid mail: NotSent InvalidMessage(Invalid(Subject,line break in a header value)) transient=false

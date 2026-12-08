@@ -1,0 +1,7 @@
+refused an empty host: requirement failed: a host name
+refused a host with a space: requirement failed: a host name
+refused port 0: requirement failed: a port between 1 and 65535
+refused a client name with a space: requirement failed: a client name of printable ASCII without spaces
+refused a zero time-out: requirement failed: time-outs must be positive
+Timeouts.all(5000): Timeouts(5000,5000,5000,5000)
+defaults: Timeouts(30000,60000,60000,600000)

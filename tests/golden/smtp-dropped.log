@@ -1,0 +1,130 @@
+  S: 220 mx.test ESMTP test kit
+  C: EHLO [127.0.0.1]
+  S: 250-mx.test greets [127.0.0.1]
+  S: 250-PIPELINING
+  S: 250-SIZE 10485760
+  S: 250-8BITMIME
+  S: 250-SMTPUTF8
+  S: 250-ENHANCEDSTATUSCODES
+  S: 250 STARTTLS
+  C: STARTTLS
+  S: 220 2.0.0 ready to start TLS
+  C: EHLO [127.0.0.1]
+  S: 250-mx.test greets [127.0.0.1]
+  S: 250-PIPELINING
+  S: 250-SIZE 10485760
+  S: 250-8BITMIME
+  S: 250-SMTPUTF8
+  S: 250-ENHANCEDSTATUSCODES
+  S: 250 AUTH PLAIN LOGIN SCRAM-SHA-256 XOAUTH2 OAUTHBEARER
+  C: AUTH SCRAM-SHA-256 ***
+  S: 334 cj1BQUVDQXdRRkJnY0lDUW9MREEwT0R4QVJ0ZXN0a2l0LXNlcnZlci1ub25jZSxzPUF3b1JHQjhtTFRRN1FrbFFWMTVsYkE9PSxpPTQwOTY=
+  C: ***
+  S: 334 dj1VYVNNTWh4eExUeUkrNzVtSlNiKy92VTlzWlBpZ0F6Y3NQMExuelR5cXNZPQ==
+  C: ***
+  S: 235 2.7.0 authentication successful
+  C: MAIL FROM:<noreply@anjunar.example> SIZE=551
+  C: RCPT TO:<ada@example.org>
+  S: 250 2.1.0 sender OK
+outcome: NotSent ConnectionLost(RCPT,the server closed the connection) transient=true
+ok dropped at RCPT: not sent
+  S: 220 mx.test ESMTP test kit
+  C: EHLO [127.0.0.1]
+  S: 250-mx.test greets [127.0.0.1]
+  S: 250-PIPELINING
+  S: 250-SIZE 10485760
+  S: 250-8BITMIME
+  S: 250-SMTPUTF8
+  S: 250-ENHANCEDSTATUSCODES
+  S: 250 STARTTLS
+  C: STARTTLS
+  S: 220 2.0.0 ready to start TLS
+  C: EHLO [127.0.0.1]
+  S: 250-mx.test greets [127.0.0.1]
+  S: 250-PIPELINING
+  S: 250-SIZE 10485760
+  S: 250-8BITMIME
+  S: 250-SMTPUTF8
+  S: 250-ENHANCEDSTATUSCODES
+  S: 250 AUTH PLAIN LOGIN SCRAM-SHA-256 XOAUTH2 OAUTHBEARER
+  C: AUTH SCRAM-SHA-256 ***
+  S: 334 cj1BQUVDQXdRRkJnY0lDUW9MREEwT0R4QVJ0ZXN0a2l0LXNlcnZlci1ub25jZSxzPUF3b1JHQjhtTFRRN1FrbFFWMTVsYkE9PSxpPTQwOTY=
+  C: ***
+  S: 334 dj1VYVNNTWh4eExUeUkrNzVtSlNiKy92VTlzWlBpZ0F6Y3NQMExuelR5cXNZPQ==
+  C: ***
+  S: 235 2.7.0 authentication successful
+  C: MAIL FROM:<noreply@anjunar.example> SIZE=551
+  C: RCPT TO:<ada@example.org>
+  S: 250 2.1.0 sender OK
+  S: 250 2.1.5 recipient OK
+  C: DATA
+  S: 354 end data with <CR><LF>.<CR><LF>
+outcome: Unknown ConnectionLost(end of data,the server closed the connection)
+ok dropped after the end of data: unknown
+  S: 220 mx.test ESMTP test kit
+  C: EHLO [127.0.0.1]
+  S: 250-mx.test greets [127.0.0.1]
+  S: 250-PIPELINING
+  S: 250-SIZE 10485760
+  S: 250-8BITMIME
+  S: 250-SMTPUTF8
+  S: 250-ENHANCEDSTATUSCODES
+  S: 250 STARTTLS
+  C: STARTTLS
+  S: 220 2.0.0 ready to start TLS
+  C: EHLO [127.0.0.1]
+  S: 250-mx.test greets [127.0.0.1]
+  S: 250-PIPELINING
+  S: 250-SIZE 10485760
+  S: 250-8BITMIME
+  S: 250-SMTPUTF8
+  S: 250-ENHANCEDSTATUSCODES
+  S: 250 AUTH PLAIN LOGIN SCRAM-SHA-256 XOAUTH2 OAUTHBEARER
+  C: AUTH SCRAM-SHA-256 ***
+  S: 334 cj1BQUVDQXdRRkJnY0lDUW9MREEwT0R4QVJ0ZXN0a2l0LXNlcnZlci1ub25jZSxzPUF3b1JHQjhtTFRRN1FrbFFWMTVsYkE9PSxpPTQwOTY=
+  C: ***
+  S: 334 dj1VYVNNTWh4eExUeUkrNzVtSlNiKy92VTlzWlBpZ0F6Y3NQMExuelR5cXNZPQ==
+  C: ***
+  S: 235 2.7.0 authentication successful
+  C: MAIL FROM:<noreply@anjunar.example> SIZE=551
+  C: RCPT TO:<ada@example.org>
+  S: 250 2.1.0 sender OK
+  S: 250 2.1.5 recipient OK
+  C: DATA
+  S: 354 end data with <CR><LF>.<CR><LF>
+  S: 554 5.7.1 message refused: spam
+  C: QUIT
+  S: 221 2.0.0 bye
+outcome: NotSent Rejected(end of data,554 5.7.1 message refused: spam) transient=false
+ok refused at the end of data: not sent
+  S: 220 mx.test ESMTP test kit
+  C: EHLO [127.0.0.1]
+  S: 250-mx.test greets [127.0.0.1]
+  S: 250-PIPELINING
+  S: 250-SIZE 10485760
+  S: 250-8BITMIME
+  S: 250-SMTPUTF8
+  S: 250-ENHANCEDSTATUSCODES
+  S: 250 STARTTLS
+  C: STARTTLS
+  S: 220 2.0.0 ready to start TLS
+  C: EHLO [127.0.0.1]
+  S: 250-mx.test greets [127.0.0.1]
+  S: 250-PIPELINING
+  S: 250-SIZE 10485760
+  S: 250-8BITMIME
+  S: 250-SMTPUTF8
+  S: 250-ENHANCEDSTATUSCODES
+  S: 250 AUTH PLAIN LOGIN SCRAM-SHA-256 XOAUTH2 OAUTHBEARER
+  C: AUTH SCRAM-SHA-256 ***
+  S: 334 cj1BQUVDQXdRRkJnY0lDUW9MREEwT0R4QVJ0ZXN0a2l0LXNlcnZlci1ub25jZSxzPUF3b1JHQjhtTFRRN1FrbFFWMTVsYkE9PSxpPTQwOTY=
+  C: ***
+  S: 334 dj1VYVNNTWh4eExUeUkrNzVtSlNiKy92VTlzWlBpZ0F6Y3NQMExuelR5cXNZPQ==
+  C: ***
+  S: 235 2.7.0 authentication successful
+  C: MAIL FROM:<noreply@anjunar.example> SIZE=551
+  C: RCPT TO:<ada@example.org>
+  S: 250 2.1.0 sender OK
+  S: 421 4.4.2 closing
+outcome: NotSent Rejected(RCPT,421 4.4.2 closing) transient=true
+ok 421 at RCPT: transient
