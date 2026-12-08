@@ -37,11 +37,23 @@ object MimeWriter:
     "references", "subject", "mime-version", "content-type", "content-transfer-encoding", "content-disposition",
     "content-id", "content-description", "return-path", "received")
 
-  def write(mail: Mail, options: WriteOptions = WriteOptions()): Array[Byte] =
+  /** The mail with its `Date` and `Message-ID` set where they are missing, as [[write]] sets them (6.6): the clock's
+    * time, a generated identifier. Written twice, the result gives the same header fields, so that an application can
+    * store it and retry with the same `Message-ID` (8.5). A given `Message-ID` is checked and put in angle brackets.
+    */
+  def prepare(mail: Mail, options: WriteOptions = WriteOptions()): Mail =
     if mail == null then MailException.invalid("mail", "null")
+    val date = mail.date.getOrElse(options.clock())
+    val id   = mail.messageId match
+      case Some(text) => messageId("Message-ID", text)
+      case None        => generatedId(mail, date, options)
+    if mail.date.contains(date) && mail.messageId.contains(id) then mail else mail.copy(date = Some(date), messageId = Some(id))
+
+  def write(mail0: Mail, options: WriteOptions = WriteOptions()): Array[Byte] =
+    val mail = prepare(mail0, options)
     val utf8 = options.utf8Headers
     val out  = Bytes(4096)
-    val date = mail.date.getOrElse(options.clock())
+    val date = mail.date.get
     out.ascii(fold("Date", spaced(MailDate.format(date.epochMillis, date.offsetMinutes))))
     out.text(fold("From", addresses("From", Seq(mail.from), utf8)))
     mail.sender.foreach(s => out.text(fold("Sender", addresses("Sender", Seq(s), utf8))))
@@ -49,10 +61,7 @@ object MimeWriter:
     if mail.to.nonEmpty then out.text(fold("To", addresses("To", mail.to, utf8)))
     if mail.cc.nonEmpty then out.text(fold("Cc", addresses("Cc", mail.cc, utf8)))
     mail.bcc.foreach(m => check("Bcc", m, utf8)) // checked, never written
-    val id = mail.messageId match
-      case Some(id) => messageId("Message-ID", id)
-      case None        => generatedId(mail, options)
-    out.ascii(fold("Message-ID", Vector(id)))
+    out.ascii(fold("Message-ID", Vector(mail.messageId.get)))
     if mail.inReplyTo.nonEmpty then out.ascii(fold("In-Reply-To", mail.inReplyTo.map(messageId("In-Reply-To", _)).toVector))
     if mail.references.nonEmpty then out.ascii(fold("References", mail.references.map(messageId("References", _)).toVector))
     if mail.subject != null && mail.subject.nonEmpty then out.text(fold("Subject", unstructured("Subject", mail.subject, utf8)))
@@ -239,11 +248,15 @@ object MimeWriter:
     found
 
   /** 6.6: `<time.random@domain>`, the time in base 36, 16 random letters and digits. */
-  private def generatedId(mail: Mail, options: WriteOptions): String =
-    val domain = options.messageIdDomain.filter(_.nonEmpty)
+  private def generatedId(mail: Mail, date: MailTime, options: WriteOptions): String =
+    options.messageIdDomain.foreach { d =>
+      if d.isEmpty || !d.forall(c => (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9') || c == '-' || c == '.')
+      then MailException.invalid("messageIdDomain", d)
+    }
+    val domain = options.messageIdDomain
       .orElse(Option(mail.from).map(_.domain).filter(d => d.nonEmpty && Mailbox.ascii(d) && !d.startsWith("[")))
       .getOrElse("localhost")
-    val millis = mail.date.getOrElse(options.clock()).epochMillis
+    val millis = date.epochMillis
     s"<${java.lang.Long.toString(math.max(0L, millis), 36)}.${token(options.random, 16)}@$domain>"
 
   /** A message identifier (RFC 5322 3.6.4) as given, angle brackets added when missing: printable ASCII without

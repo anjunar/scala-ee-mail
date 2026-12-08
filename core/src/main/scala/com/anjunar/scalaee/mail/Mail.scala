@@ -49,6 +49,11 @@ final case class Mail(
   /** The message as bytes of RFC 5322 with MIME, lines ending in CRLF (6). */
   def toBytes(options: WriteOptions = WriteOptions()): Array[Byte] = MimeWriter.write(this, options)
 
+  /** This mail with `date` and `messageId` set where they are missing (6.6): store it before the first attempt, and
+    * every retry sends the same `Message-ID` (8.5).
+    */
+  def prepared(options: WriteOptions = WriteOptions()): Mail = MimeWriter.prepare(this, options)
+
 /** The content of a message (docs/ARCHITECTURE.md 6.2): a text, bytes of a type, a multipart of other bodies, or an
   * embedded message. The helpers build the usual shapes; [[Body.of]] builds the whole tree a mail program builds from
   * a text, an HTML text, inline images and attachments.
