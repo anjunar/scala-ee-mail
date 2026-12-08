@@ -1,8 +1,9 @@
-# Publishes a release of Scala EE JSON Mapper to Maven Central: for the owner only (docs/release.md).
+# Publishes a release of Scala EE Mail to Maven Central: for the owner only (docs/release.md).
 #
-# The same procedure as the owner's other repositories under com.anjunar (json-mapper, scalajs-ui): `publishAllSigned`
-# signs every published artifact with the owner's GnuPG key and stages them in target\sona-staging (`localStaging`,
-# build.sbt); this script zips that bundle, uploads it through the Central Portal API and waits for its state.
+# The same procedure as the owner's other repositories under com.anjunar (json-mapper, servlet, scalajs-ui):
+# `publishAllSigned` signs every published artifact with the owner's GnuPG key and stages them in target\sona-staging
+# (`localStaging`, build.sbt); this script zips that bundle, uploads it through the Central Portal API and waits for its
+# state.
 #
 # Credentials: SONATYPE_CENTRAL_USERNAME and SONATYPE_CENTRAL_PASSWORD, or the lines user=... and password=... of
 # ~/.sbt/sonatype_central_credentials. Never commit them: the repository is public.
@@ -105,7 +106,7 @@ if (-not $AllowUntagged) {
 }
 
 if (-not $DeploymentName) {
-    $DeploymentName = "com.anjunar:scala-ee-json-mapper:$Version"
+    $DeploymentName = "com.anjunar:scala-ee-mail:$Version"
 }
 
 $bundleDir = Join-Path $repoRoot "target\sona-staging"

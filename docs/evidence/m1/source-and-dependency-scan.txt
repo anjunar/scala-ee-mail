@@ -1,0 +1,17 @@
+Source and dependency scan (docs/ARCHITECTURE.md 12.5, 4.1, 4.2) of scala-ee-mail, -smtp and -testkit
+sources: 25 files under core/src/main, smtp/src/main, testkit/src/main
+JVM compile dependencies: 4
+  ok scala-ee-mail-smtp_3.jar
+  ok scala-ee-mail_3.jar
+  ok scala-library.jar
+  ok scala3-library_3-3.9.0.jar
+Scala.js compile dependencies: 8
+  ok scala-ee-mail-smtp_sjs1_3.jar
+  ok scala-ee-mail_sjs1_3.jar
+  ok scala-library.jar
+  ok scala3-library_3-3.9.0.jar
+  ok scala3-library_sjs1_3-3.9.0.jar
+  ok scalajs-javalib-1.23.0.jar
+  ok scalajs-library_2.13-1.23.0.jar
+  ok scalajs-scalalib_2.13-3.9.0.jar
+result: PASS (0 violations)

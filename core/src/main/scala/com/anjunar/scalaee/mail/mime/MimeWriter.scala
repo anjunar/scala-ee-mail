@@ -6,7 +6,7 @@ import com.anjunar.scalaee.mail.charset.CharsetLabels.lower
 import java.nio.charset.StandardCharsets.{ISO_8859_1, UTF_8}
 
 /** How a message is written (docs/ARCHITECTURE.md 6). `utf8Headers`: raw UTF-8 in header fields (RFC 6532), which
-  * only a server offering SMTPUTF8 may receive; the SMTP client sets it when it has to (8.5), otherwise text beyond
+  * only a server offering SMTPUTF8 may receive; the SMTP client sets it when it has to (8.6), otherwise text beyond
   * ASCII goes into encoded words and an address beyond ASCII is refused. `clock` gives the `Date` of a mail without
   * one; `random` the boundaries and the `Message-ID` of a mail without one; `messageIdDomain` the right side of a
   * generated `Message-ID` (default: the domain of `from`). Tests set `clock` and `random` and get the same bytes on

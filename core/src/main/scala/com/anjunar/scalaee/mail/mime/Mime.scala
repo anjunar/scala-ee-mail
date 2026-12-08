@@ -95,7 +95,7 @@ final class MimePart private[mime] (
   /** Every part of the tree, depth first, this one included; embedded messages are entered. */
   def walk: Vector[MimePart] = this +: (children.flatMap(_.walk) ++ message.toVector.flatMap(_.walk))
 
-/** A whole message with the fields a list and a reading pane need (7, 8.7). */
+/** A whole message with the fields a list and a reading pane need (5). */
 final class MimeMessage(val root: MimePart, val defects: Vector[Defect]):
   def headers: Headers            = root.headers
   def subject: Option[String]     = headers.text("Subject")
@@ -280,7 +280,7 @@ private final class MimeParser(src: Array[Byte], cs: MimeCharsets, limits: MimeL
   */
 object Flowed:
   def join(text: String, delsp: Boolean): String =
-    // by hand, not String.split: no regular expressions in the core (5.3)
+    // by hand, not String.split: no regular expressions in the core (4.4)
     val lines = Vector.newBuilder[String]
     var from  = 0
     while from <= text.length do

@@ -1,0 +1,23 @@
+API check (docs/ARCHITECTURE.md 12.6): MiMa (mima-core 1.2.1) and TASTy-MiMa (1.4.1 with tasty-query 1.10.0)
+baseline: none; SCALA_EE_API_BASELINE is unset until 1.1 is published, so only the self-test and the comparison with itself ran (every published module)
+not API (api-check/exclusions.txt): --private-package=com.anjunar.scalaee.mail.internal
+
+Self-test (at least one problem from each tool expected):
+mima fixture: 3 problem(s), 0 excluded
+  DirectMissingMethodProblem: probe.Api.removed: method removed()Int in class probe.Api does not have a correspondent in new version
+  IncompatibleResultTypeProblem: probe.Api.widened: method widened(Int)Int in class probe.Api has a different result type in new version, where it is Long rather than Int
+  ReversedMissingMethodProblem: probe.Sealed.b: abstract method b()Int in trait probe.Sealed is present only in new version
+tasty-mima fixture: 3 problem(s), 0 excluded
+  MissingTermMember: probe.Api.removed: The member probe.Api.removed with signature ():scala.Int does not have a correspondant in current version
+  MissingTermMember: probe.Api.widened: The member probe.Api.widened with signature (scala.Int):scala.Int does not have a correspondant in current version
+  NewAbstractMember: probe.Sealed.b: The member probe.Sealed.b with signature ():scala.Int was concrete or did not exist but is abstract in current version
+
+The API against itself (none expected):
+mima core-itself: 0 problem(s), 0 excluded
+tasty-mima core-itself: 0 problem(s), 0 excluded
+mima smtp-itself: 0 problem(s), 0 excluded
+tasty-mima smtp-itself: 0 problem(s), 0 excluded
+mima testkit-itself: 0 problem(s), 0 excluded
+tasty-mima testkit-itself: 0 problem(s), 0 excluded
+
+result: PASS

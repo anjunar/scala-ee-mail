@@ -1,0 +1,3 @@
+Scala Native link check (docs/ARCHITECTURE.md 12.2): the conformance program linked with Scala Native, run, compared: scala-ee-mail-tests.exe linked with nativeLink and run
+scala-native: 47 scenarios (1 with per-platform golden files), 1812 lines, identical to the golden files
+result: PASS

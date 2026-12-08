@@ -1,0 +1,8 @@
+Conformance check (docs/ARCHITECTURE.md 12.2): one program, its log per scenario compared with the golden files
+java: java version 25.0.4.1 2026-08-18 LTS; node: v26.4.0; native-image: native-image 25.0.4.1 2026-08-18
+jvm: 47 scenarios (1 with per-platform golden files), 1812 lines, identical to the golden files
+js-fastLinkJS: 47 scenarios (1 with per-platform golden files), 1812 lines, identical to the golden files
+js-fullLinkJS: 47 scenarios (1 with per-platform golden files), 1812 lines, identical to the golden files
+native-image: 47 scenarios (1 with per-platform golden files), 1812 lines, identical to the golden files
+raw output identical to the JVM's: js-fastLinkJS, js-fullLinkJS, native-image (the [per-platform] scenarios differ by design)
+result: PASS

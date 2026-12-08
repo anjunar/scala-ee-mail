@@ -20,7 +20,7 @@ enum Credential:
 
 /** A mechanism refused or could not finish an exchange: a server that does not know the password (SCRAM), a message
   * that is not one of the mechanism's, a credential with characters the mechanism cannot carry. The SMTP client cancels
-  * the exchange and reports it as `SmtpFailure.AuthFailed` (8.6).
+  * the exchange and reports it as `SmtpFailure.AuthFailed` (8.5).
   */
 final class SaslException(message: String) extends RuntimeException(message, null, false, false)
 

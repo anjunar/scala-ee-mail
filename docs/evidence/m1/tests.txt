@@ -1,0 +1,19 @@
+target/m1/build-23.log:[info] passed: total 6, failed 0, errors 0, passed 6, cached 0
+target/m1/build-23.log:[info] passed: total 6, failed 0, errors 0, passed 6, cached 0
+target/m1/build-23.log:[success] elapsed time: 9 s, cache 74%, 20 disk cache hits, 7 onsite tasks
+target/m1/build-23.log:[info] passed: total 4, failed 0, errors 0, passed 4, cached 0
+target/m1/build-23.log:[info] passed: total 4, failed 0, errors 0, passed 4, cached 0
+target/m1/build-23.log:[success] elapsed time: 58 s, cache 58%, 17 disk cache hits, 12 onsite tasks
+target/m1/build-23.log:[success] elapsed time: 82 s (0:01:22.0), cache 91%, 43 disk cache hits, 4 onsite tasks, 1 error
+target/m1/build-23.log:[success] elapsed time: 34 s, cache 65%, 13 disk cache hits, 7 onsite tasks
+target/m1/build-23.log:[success] elapsed time: 5 s, cache 95%, 23 disk cache hits, 1 onsite task
+target/m1/build-23.log:[success] elapsed time: 6 s, cache 95%, 23 disk cache hits, 1 onsite task
+target/m1/build-23.log:[success] elapsed time: 6 s, cache 86%, 25 disk cache hits, 4 onsite tasks, 2 errors
+target/m1/build-23.log:[success] elapsed time: 13 s, cache 100%, 22 disk cache hits
+target/m1/build-22.log:NOTE: Picked up JDK_JAVA_OPTIONS: -Dmail.checks=5000
+target/m1/build-22.log:NOTE: Picked up JDK_JAVA_OPTIONS: -Dmail.checks=5000
+target/m1/build-22.log:NOTE: Picked up JDK_JAVA_OPTIONS: -Dmail.checks=5000
+target/m1/build-22.log:NOTE: Picked up JDK_JAVA_OPTIONS: -Dmail.checks=5000
+target/m1/build-22.log:[info] passed: total 2, failed 0, errors 0, passed 2, cached 0
+target/m1/build-22.log:[info] passed: total 2, failed 0, errors 0, passed 2, cached 0
+target/m1/build-22.log:[success] elapsed time: 83 s (0:01:23.0), cache 52%, 12 disk cache hits, 11 onsite tasks

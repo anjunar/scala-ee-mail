@@ -1,0 +1,8 @@
+Forbidden-API scan (docs/ARCHITECTURE.md 12.5, 4.2) of smtp's class files (JVM row)
+socket classes (sockets, TLS, streams, digests, executors, threads, monitors): com/anjunar/scalaee/mail/smtp/jvm/
+directory: classes; 95 class files, 3518 references checked, 175 invokedynamic constants
+  package com/anjunar/scalaee/mail/sasl: 29 class files
+  package com/anjunar/scalaee/mail/smtp: 60 class files
+  package com/anjunar/scalaee/mail/smtp/jvm: 6 class files
+packages referenced outside the own package: java/io, java/lang, java/lang/invoke, java/net, java/nio/charset, java/security, java/security/cert, java/util, java/util/concurrent, javax/net/ssl, scala, scala/collection, scala/collection/immutable, scala/collection/mutable, scala/deriving, scala/math, scala/reflect, scala/runtime, scala/runtime/function, scala/runtime/java8, scala/util, scala/util/control, scala/util/hashing
+result: PASS (0 violations)

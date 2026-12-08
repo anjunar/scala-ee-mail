@@ -1,0 +1,5 @@
+Pilot check (docs/ARCHITECTURE.md 12.4): the application's SMTP transport on Jakarta Mail and on scala-ee-mail, compared
+java: java version 25.0.4.1 2026-08-18 LTS; node: v26.4.0
+jvm: 12 scenarios (0 with per-platform golden files), 637 lines, identical to the golden files
+raw output identical to the JVM's: none (the [per-platform] scenarios differ by design)
+result: PASS

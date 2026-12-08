@@ -1,0 +1,7 @@
+Forbidden-API scan (docs/ARCHITECTURE.md 12.5, 4.2) of the testkit's class files (JVM row)
+socket classes (sockets, TLS, streams, digests, executors, threads, monitors): com/anjunar/scalaee/mail/testkit/jvm/
+directory: classes; 50 class files, 2009 references checked, 108 invokedynamic constants
+  package com/anjunar/scalaee/mail/testkit: 46 class files
+  package com/anjunar/scalaee/mail/testkit/jvm: 4 class files
+packages referenced outside the own package: java/io, java/lang, java/lang/invoke, java/net, java/nio/charset, java/security, java/security/cert, java/util, javax/net/ssl, scala, scala/collection, scala/collection/immutable, scala/collection/mutable, scala/deriving, scala/math, scala/reflect, scala/runtime, scala/runtime/function, scala/runtime/java8, scala/util, scala/util/hashing
+result: PASS (0 violations)

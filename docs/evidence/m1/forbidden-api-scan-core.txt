@@ -1,0 +1,7 @@
+Forbidden-API scan (docs/ARCHITECTURE.md 12.5, 4.2) of the core's class files (JVM row)
+directory: classes; 99 class files, 4331 references checked, 261 invokedynamic constants
+  package com/anjunar/scalaee/mail: 26 class files
+  package com/anjunar/scalaee/mail/charset: 9 class files
+  package com/anjunar/scalaee/mail/mime: 64 class files
+packages referenced outside the own package: java/io, java/lang, java/lang/invoke, java/nio, java/nio/charset, java/util, scala, scala/collection, scala/collection/immutable, scala/collection/mutable, scala/deriving, scala/math, scala/reflect, scala/runtime, scala/runtime/function, scala/runtime/java8, scala/util, scala/util/hashing
+result: PASS (0 violations)
