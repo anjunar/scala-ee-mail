@@ -1,0 +1,4 @@
+# What is not API in scala-ee-mail (docs/ARCHITECTURE.md 12.6): members that are private[mail] (or narrower) in Scala
+# and public in the class files. Rules: `exclude <regex>` drops problems whose name matches; `api <regex>` keeps them
+# although an exclusion matches; `private-package <package>` drops a whole package.
+private-package com.anjunar.scalaee.mail.internal

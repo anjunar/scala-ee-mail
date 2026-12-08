@@ -1,0 +1,9 @@
+target/
+.scala-build/
+.bsp/
+.bloop/
+.metals/
+.idea/
+.vscode/
+*.exe
+*.jar
