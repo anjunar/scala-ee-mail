@@ -83,13 +83,18 @@ object Addresses:
   private def hasAt(b: scala.collection.mutable.ArrayBuffer[Tok]): Boolean =
     b.exists { case Special('@') | Special('<') => true; case _ => false }
 
+  // Words joined by one space; a period of the obsolete phrase (`John Q . Public`, RFC 5322 4.1) joins the word before
+  // it. The text of a quoted string stays as it is, its spaces included.
   private def phrase(ts: Seq[Tok], cs: MimeCharsets): Option[String] =
-    val words = ts.collect { case Atom(t) => t; case Quoted(t) => t; case Special('.') => "." }
-    if words.isEmpty then None
-    else
-      val joined = words.mkString(" ").replace(" . ", ". ").replace(" .", ".")
-      val text   = HeaderText.decode(joined, cs).trim
-      if text.isEmpty then None else Some(text)
+    val b = new StringBuilder
+    ts.foreach {
+      case Atom(t)                 => if b.nonEmpty then b.append(' '); b.append(t)
+      case Quoted(t) if t.nonEmpty => if b.nonEmpty then b.append(' '); b.append(t)
+      case Special('.')            => b.append('.')
+      case _                       => ()
+    }
+    val text = HeaderText.decode(b.toString, cs).trim
+    if text.isEmpty then None else Some(text)
 
   private def spec(ts: Seq[Tok]): Option[(String, String)] =
     // drop an obsolete route "@a,@b:" at the start

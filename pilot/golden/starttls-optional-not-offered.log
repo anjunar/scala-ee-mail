@@ -1,0 +1,54 @@
+note: the operator's settings allow startTlsRequired = false; a tenant's do not
+stack (Jakarta Mail):
+  outcome: Sent
+    S: 220 mx.test ESMTP test kit
+    C: EHLO client.test
+    S: 250-mx.test greets client.test
+    S: 250-PIPELINING
+    S: 250-SIZE 10485760
+    S: 250-8BITMIME
+    S: 250-SMTPUTF8
+    S: 250-ENHANCEDSTATUSCODES
+    S: 250 AUTH LOGIN PLAIN XOAUTH2 OAUTHBEARER
+    C: AUTH LOGIN
+    S: 334 VXNlcm5hbWU6
+    C: ***
+    S: 334 UGFzc3dvcmQ6
+    C: ***
+    S: 235 2.7.0 authentication successful
+    C: MAIL FROM:<noreply@anjunar.example>
+    S: 250 2.1.0 sender OK
+    C: RCPT TO:<ada@example.org>
+    S: 250 2.1.5 recipient OK
+    C: DATA
+    S: 354 end data with <CR><LF>.<CR><LF>
+    C: (message: n octets)
+    C: .
+    S: 250 2.0.0 OK: queued
+    C: QUIT
+    S: 221 2.0.0 bye
+  the password went out without TLS
+  received: from=<noreply@anjunar.example> to=ada@example.org tls=false user=noreply@anjunar.example
+  header fields: From, To, Message-ID, Subject, MIME-Version, Content-Type
+  Message-ID: <0f8c2e1a-6d3b-4c55-9a1e-3b7d2c9e4f10@anjunar.example>
+  subject: Best\u{e4}tigen Sie Ihre E-Mail-Adresse
+  raw subject: =?UTF-8?Q?Best=C3=A4tigen_Sie_Ihre_E-Mail-Adresse?=
+    multipart/alternative; charset=-
+      text/plain; charset=UTF-8 quoted-printable
+      text/html; charset=UTF-8 quoted-printable
+  ok text as given
+  ok HTML as given
+  ok no defects
+port (scala-ee-mail):
+  outcome: Failed (AuthUnavailable(Vector(LOGIN, PLAIN, XOAUTH2, OAUTHBEARER)))
+    S: 220 mx.test ESMTP test kit
+    C: EHLO client.test
+    S: 250-mx.test greets client.test
+    S: 250-PIPELINING
+    S: 250-SIZE 10485760
+    S: 250-8BITMIME
+    S: 250-SMTPUTF8
+    S: 250-ENHANCEDSTATUSCODES
+    S: 250 AUTH LOGIN PLAIN XOAUTH2 OAUTHBEARER
+    C: QUIT
+    S: 221 2.0.0 bye

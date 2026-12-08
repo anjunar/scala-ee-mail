@@ -1,0 +1,14 @@
+refused a line break in the subject: invalid Subject: line break in a header value
+refused a line break in a header value: invalid X-Note: line break in a header value
+refused a header the writer owns: invalid header name: Content-Type is written from the mail's own members
+refused a header name with a colon: invalid header name: X-A:B
+refused a message identifier with spaces: invalid Message-ID: '<a b@c>' is no message identifier
+refused a display name with a line break: invalid To: line break in the display name
+refused a mailbox built by hand with two addresses: invalid To: local part is no dot-atom
+refused a multipart without parts: invalid multipart/mixed: no parts
+refused a text subtype that is no token: invalid text subtype: plain; x=y
+refused a content type with a line break: invalid content type: image/png\r\nX: y
+refused a multipart type for bytes: invalid content type: multipart/mixed: use Body.Multipart or Body.Message
+refused a disposition that is no token: invalid disposition: inline; x
+refused a file name with a line break: invalid name parameter: line break
+refused an invalid messageIdDomain: invalid messageIdDomain: a b

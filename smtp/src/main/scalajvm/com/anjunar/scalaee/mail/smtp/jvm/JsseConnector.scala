@@ -35,7 +35,7 @@ final class JsseConnector(
         case e: SecurityException    => throw SmtpException(SmtpFailure.Unreachable(s"$host: ${e.getMessage}"))
     if addresses.isEmpty then throw SmtpException(SmtpFailure.Unreachable(s"$host resolves to no address"))
     addresses.find(a => !allowAddress(a)).foreach { a =>
-      throw SmtpException(SmtpFailure.Unreachable(s"$host resolves to ${a.getHostAddress}, which is not allowed"))
+      throw SmtpException(SmtpFailure.NotAllowed(host, a.getHostAddress))
     }
     val errors = Vector.newBuilder[String]
     var socket: Socket = null

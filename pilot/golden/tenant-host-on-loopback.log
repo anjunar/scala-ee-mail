@@ -1,0 +1,5 @@
+note: the stack checks the name and connects later (a rebinding name can change in between); the port connects to the address it checked
+stack (Jakarta Mail):
+  outcome: Unknown, never retried (IllegalArgumentException: The SMTP host must be a public DNS name)
+port (scala-ee-mail):
+  outcome: Failed (NotAllowed(smtp.tenant.example,127.0.0.1))

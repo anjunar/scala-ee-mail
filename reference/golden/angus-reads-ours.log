@@ -1,0 +1,108 @@
+alternative:
+  subject: Best\u{e4}tigen Sie Ihre E-Mail-Adresse
+  from: Anjunar <noreply@anjunar.example>
+  to: J\u{fc}rgen Gro\u{df} <juergen@example.org>
+  multipart/alternative
+    text/plain
+      text: Gr\u{fc}\u{df}e aus K\u{f6}ln!\r\nBitte best\u{e4}tigen: https://anjunar.example/confirm?token=abc\r\n
+    text/html
+      text: <p>Gr\u{fc}\u{df}e aus <b>K\u{f6}ln</b>!</p>\r\n
+  ok subject
+  ok from
+  ok to
+  ok Message-ID
+  ok date
+  ok text/plain as written
+  ok text/html as written
+  ok as many parts as written
+mixed-related:
+  subject: Report
+  from: Anjunar <noreply@anjunar.example>
+  to: ada@example.org
+  multipart/mixed
+    multipart/related
+      multipart/alternative
+        text/plain
+          text: See the picture.\r\n
+        text/html
+          text: <p>See <img src="cid:logo@anjunar.example"></p>\r\n
+      image/png disposition=inline filename=logo.png id=<logo@anjunar.example>
+        bytes: 300
+    application/pdf disposition=attachment filename=\u{dc}bersicht M\u{e4}rz 2026 \u{2013} sehr langer Dateiname f\u{fc}r die Fortsetzung nach RFC 2231.pdf
+      bytes: 300
+    text/plain disposition=attachment filename=plain.txt
+      text: a,b\r\n1,2\r\n
+  ok subject
+  ok from
+  ok to
+  ok Message-ID
+  ok date
+  ok text/plain as written
+  ok text/html as written
+  ok logo.png as written
+  ok �bersicht M�rz 2026 � sehr langer Dateiname f�r die Fortsetzung nach RFC 2231.pdf as written
+  ok plain.txt as written
+  ok as many parts as written
+headers:
+  subject: Emoji \u{1f389} and a very long subject line that has to be folded over more than one line of the header
+  from: Doe, John <john@example.org>
+  to: Ada Lovelace <ada@example.org>, Zo\u{eb} "Z" Smith <zoe@example.org>, O'Brien <ob@example.org>
+  cc: \u{dc}nal <uenal@example.org>
+  reply-to: support@anjunar.example
+  text/plain
+    text: x\r\n
+  ok subject
+  ok from
+  ok to
+  ok cc
+  ok Message-ID
+  ok date
+  ok text/plain as written
+  ok as many parts as written
+looks-encoded:
+  subject: =?utf-8?q?not_a_word?= stays text
+  from: Anjunar <noreply@anjunar.example>
+  to: ada@example.org
+  multipart/mixed
+    text/plain
+      text: see\r\n
+    application/octet-stream disposition=attachment filename==?utf-8?q?x?=.bin
+      bytes: 3
+  ok subject
+  ok from
+  ok to
+  ok Message-ID
+  ok date
+  ok text/plain as written
+  ok =?utf-8?q?x?=.bin as written
+  ok as many parts as written
+embedded-message:
+  subject: Fwd: Original
+  from: Anjunar <noreply@anjunar.example>
+  to: ada@example.org
+  multipart/mixed
+    text/plain
+      text: see below\r\n
+    message/rfc822 disposition=attachment filename=original.eml
+      message subject: Original
+  ok subject
+  ok from
+  ok to
+  ok Message-ID
+  ok date
+  ok text/plain as written
+  ok original.eml as written
+  ok as many parts as written
+utf8-headers:
+  subject: Gr\u{fc}\u{df}e
+  from: Anjunar <noreply@anjunar.example>
+  to: J\u{fc}rgen <j\u{fc}rgen@b\u{fc}cher.example>
+  text/plain
+    text: Hallo\r\n
+  ok subject
+  ok from
+  ok to
+  ok Message-ID
+  ok date
+  ok text/plain as written
+  ok as many parts as written

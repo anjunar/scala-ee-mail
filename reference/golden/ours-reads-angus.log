@@ -1,0 +1,76 @@
+alternative:
+  subject: Best\u{e4}tigen Sie Ihre E-Mail-Adresse
+  from: Anjunar <noreply@anjunar.example>
+  to: J\u{fc}rgen Gro\u{df} <juergen@example.org>
+  multipart/alternative -
+    text/plain quoted-printable
+      text: Gr\u{fc}\u{df}e aus K\u{f6}ln!\r\nBitte best\u{e4}tigen: https://anjunar.example/confirm?token=abc\r\n
+    text/html quoted-printable
+      text: <p>Gr\u{fc}\u{df}e aus <b>K\u{f6}ln</b>!</p>\r\n
+  defects: 
+  ok subject
+  ok from
+  ok to
+  ok cc
+  ok text
+  ok HTML
+  ok Message-ID
+  ok no defects
+  lines end in CRLF: true
+attachments:
+  subject: Report M\u{e4}rz
+  from: noreply@anjunar.example
+  to: Ada Lovelace <ada@example.org>
+  cc: Doe, John <john@example.org>
+  multipart/mixed -
+    text/plain 7bit
+      text: See the attachments.\r\n
+    application/pdf filename=\u{dc}bersicht M\u{e4}rz 2026 \u{2013} sehr langer Dateiname f\u{fc}r die Fortsetzung nach RFC 2231.pdf base64
+      bytes: 300
+    text/plain filename=plain.txt 7bit
+      text: a,b\r\n1,2\r\n
+  defects: 
+  ok subject
+  ok from
+  ok to
+  ok cc
+  ok text
+  ok attachment \u{dc}bersicht M\u{e4}rz 2026 
+  ok attachment plain.txt
+  ok Message-ID
+  ok no defects
+  lines end in CRLF: true
+subjects:
+  subject: Emoji \u{1f389} and a very long subject line with \u{dc}ml\u{e4}\u{fc}ts that Angus has to fold over more than one line
+  from: noreply@anjunar.example
+  to: Zo\u{eb} "Z" Smith <zoe@example.org>
+  text/plain 7bit
+    text: x\r\n
+  defects: 
+  ok subject
+  ok from
+  ok to
+  ok cc
+  ok text
+  ok Message-ID
+  ok no defects
+  lines end in CRLF: true
+embedded-message:
+  subject: Fwd: Original
+  from: noreply@anjunar.example
+  to: ada@example.org
+  multipart/mixed -
+    text/plain 7bit
+      text: see below\r\n
+    message/rfc822 -
+      message subject: Original Gr\u{fc}\u{df}e
+  defects: 
+  ok subject
+  ok from
+  ok to
+  ok cc
+  ok text
+  ok embedded message
+  ok Message-ID
+  ok no defects
+  lines end in CRLF: true

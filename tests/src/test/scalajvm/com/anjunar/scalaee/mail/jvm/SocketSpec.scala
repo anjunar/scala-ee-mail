@@ -126,7 +126,7 @@ class SocketSpec extends munit.FunSuite:
       val connector = JsseConnector(TestTls.client, allowAddress = a => !a.isLoopbackAddress,
         resolve = h => { resolved += 1; InetAddress.getAllByName(h).toSeq })
       val r = SmtpClient(settings(s.port), connector).send(mail, options)
-      assert(r match { case Submission.NotSent(SmtpFailure.Unreachable(d)) => d.contains("not allowed"); case _ => false }, r)
+      assert(r match { case Submission.NotSent(f @ SmtpFailure.NotAllowed(_, a)) => a == "127.0.0.1" && !f.transient; case _ => false }, r)
       assertEquals(resolved, 1)
       assert(s.awaitTranscripts(1, 300).isEmpty)
     }

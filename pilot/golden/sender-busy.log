@@ -1,0 +1,62 @@
+stack (Jakarta Mail):
+  outcome: Unknown, never retried (SMTPSendFailedException: 451 4.3.0 try again later)
+    S: 220 mx.test ESMTP test kit
+    C: EHLO client.test
+    S: 250-mx.test greets client.test
+    S: 250-PIPELINING
+    S: 250-SIZE 10485760
+    S: 250-8BITMIME
+    S: 250-SMTPUTF8
+    S: 250-ENHANCEDSTATUSCODES
+    S: 250 STARTTLS
+    C: STARTTLS
+    S: 220 2.0.0 ready to start TLS
+    C: EHLO client.test
+    S: 250-mx.test greets client.test
+    S: 250-PIPELINING
+    S: 250-SIZE 10485760
+    S: 250-8BITMIME
+    S: 250-SMTPUTF8
+    S: 250-ENHANCEDSTATUSCODES
+    S: 250 AUTH LOGIN PLAIN XOAUTH2 OAUTHBEARER
+    C: AUTH LOGIN
+    S: 334 VXNlcm5hbWU6
+    C: ***
+    S: 334 UGFzc3dvcmQ6
+    C: ***
+    S: 235 2.7.0 authentication successful
+    C: MAIL FROM:<noreply@anjunar.example>
+    S: 451 4.3.0 try again later
+    C: RSET
+    S: 250 2.0.0 OK
+    C: QUIT
+    S: 221 2.0.0 bye
+port (scala-ee-mail):
+  outcome: RetryWait, Failed after the 5th attempt (Rejected(MAIL,451 4.3.0 try again later))
+    S: 220 mx.test ESMTP test kit
+    C: EHLO client.test
+    S: 250-mx.test greets client.test
+    S: 250-PIPELINING
+    S: 250-SIZE 10485760
+    S: 250-8BITMIME
+    S: 250-SMTPUTF8
+    S: 250-ENHANCEDSTATUSCODES
+    S: 250 STARTTLS
+    C: STARTTLS
+    S: 220 2.0.0 ready to start TLS
+    C: EHLO client.test
+    S: 250-mx.test greets client.test
+    S: 250-PIPELINING
+    S: 250-SIZE 10485760
+    S: 250-8BITMIME
+    S: 250-SMTPUTF8
+    S: 250-ENHANCEDSTATUSCODES
+    S: 250 AUTH LOGIN PLAIN XOAUTH2 OAUTHBEARER
+    C: AUTH PLAIN ***
+    S: 235 2.7.0 authentication successful
+    C: MAIL FROM:<noreply@anjunar.example> SIZE=821
+    S: 451 4.3.0 try again later
+    C: RCPT TO:<ada@example.org>
+    S: 503 5.5.1 MAIL first
+    C: QUIT
+    S: 221 2.0.0 bye

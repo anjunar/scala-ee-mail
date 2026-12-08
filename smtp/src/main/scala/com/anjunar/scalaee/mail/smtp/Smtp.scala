@@ -54,8 +54,13 @@ final case class TlsInfo(protocol: String, cipherSuite: String, chain: Seq[Array
   * `STARTTLS`, `TLS`, `AUTH`, `MAIL`, `RCPT`, `DATA`, `message`, `end of data`.
   */
 enum SmtpFailure:
-  /** The host could not be resolved, refused the connection, or resolved to an address the connector does not allow. */
+  /** The host could not be resolved or refused the connection. */
   case Unreachable(detail: String)
+
+  /** The host resolves to an address the connector does not allow (`allowAddress`, 7.3): a setting to correct, not a
+    * failure to wait out.
+    */
+  case NotAllowed(host: String, address: String)
 
   /** No complete reply (or no progress of a write) within the time-out of the phase. */
   case Timeout(phase: String)

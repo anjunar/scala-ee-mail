@@ -47,6 +47,11 @@ class MimeSpec extends munit.FunSuite:
       Mailbox(None, "\"quoted local\"", "example.org")))
   }
 
+  test("addresses: a quoted name keeps its spaces before a period; the obsolete phrase joins a period to its word") {
+    val as = Addresses.parse("\"Ada  L .%j\" <a@example.org>, John Q . Public <j@example.org>, \"x .\" <x@example.org>", cs)
+    assert(as.map(_.name) == Vector(Some("Ada  L .%j"), Some("John Q. Public"), Some("x .")))
+  }
+
   test("transfer encodings: lenient base64 and quoted-printable") {
     val b = "SGFs\nbG8g*V2Vs dA".getBytes(ISO_8859_1)
     val d = TransferEncoding.base64(b, 0, b.length)
