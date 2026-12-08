@@ -20,7 +20,7 @@ conformance program on five targets, Angus Mail 2.0.5 as the reference, and the 
 | Item | Where |
 |---|---|
 | One version for every published artifact: a snapshot between releases; a release commit sets the release version and is tagged `v<version>`, the commit after it the next snapshot | `version.sbt` |
-| The published artifacts, each for the JVM and Scala.js: `scala-ee-mail`, `scala-ee-mail-smtp` and `scala-ee-mail-testkit` (Q-ML1). The Scala Native rows, the tests, the reference, the pilot and the API check's tool are not published (Q-ML7) | `publishedProjects` in `build.sbt` |
+| The published artifacts, each for the JVM and Scala.js: `scala-ee-mail`, `scala-ee-mail-smtp` and `scala-ee-mail-testkit` (Q-ML1, decided). The Scala Native rows, the tests, the reference, the pilot and the API check's tool are not published (Q-ML7, decided) | `publishedProjects` in `build.sbt` |
 | One command for all of them | `publishAllLocal` (into the local Ivy repository) and `publishAllSigned` (signed, into `target/sona-staging`) |
 | POM metadata: description, home page, SCM (`https://github.com/anjunar/scala-ee-mail`), developer (`anjunar`, no e-mail address), licence MIT, `versionScheme := "early-semver"`, no repositories | `build.sbt`, `ThisBuild / ...` |
 | The licence: MIT, the owner's choice for every member of the family (2026-12-05). The reader is ported from JMail, the owner's own repository; no code of Jakarta Mail or Angus Mail is in the published modules, which follow their concepts, not their sources | `LICENSE`, `ThisBuild / licenses` |
@@ -32,12 +32,12 @@ conformance program on five targets, Angus Mail 2.0.5 as the reference, and the 
 What the owner already has for the siblings serves here as well: the verified namespace `com.anjunar` in the Central
 Portal, the Portal user token (`SONATYPE_CENTRAL_USERNAME` and `SONATYPE_CENTRAL_PASSWORD`, or
 `~/.sbt/sonatype_central_credentials`; never committed, the repository is public) and the GPG key. The repository on
-GitHub does not exist yet: it is created when the owner says so (Q-ML8).
+GitHub does not exist yet: it is created at the family's 1.1 release, when the owner says so (Q-ML8).
 
 ## 3. Before the release
 
-1. The owner's answers to Q-ML1 (the test kit published) and Q-ML7 (Native rows not published), reflected in
-   `publishedProjects`.
+1. `publishedProjects` as decided on 2026-12-08: the test kit published (Q-ML1), the Native rows not (Q-ML7). The
+   repository on GitHub is created and pushed at the family's 1.1 release, on the owner's word (Q-ML8).
 2. The checks green: `scalaEeMailTests/test` and `scalaEeMailTestsJS/test`, `conformanceCheck`, `nativeLinkCheck`,
    `referenceCheck`, `pilotCheck`, `forbiddenApiCheck` and `apiCheck` (`docs/m1/report.md` has the commands).
 3. Q-ML4: one submission over a real provider with the owner's own account, by the owner.

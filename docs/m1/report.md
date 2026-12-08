@@ -80,7 +80,10 @@ is the template for the move: about 40 lines, the stack's settings and content u
 
 ## 5. Decisions for the owner
 
-Each with a recommendation; work continues on the recommended option until the owner says otherwise.
+Each with a recommendation. The owner left them to this thread on 2026-12-08 (14:44 local, "Kläre so viel wie möglich
+selbst … nur wenn es wirklich harte entscheidungen sind bitte fragen"): Q-ML1 to Q-ML3 and Q-ML6 to Q-ML8 are decided
+as recommended (`docs/ARCHITECTURE.md` 14, draft 0.2). Open: Q-ML4, the owner's own submission before the release, and
+Q-ML5, which waits until JMail is worked on again.
 
 | Id | Question | Recommendation |
 |---|---|---|

@@ -1,6 +1,6 @@
 # Scala EE Mail: architecture
 
-Draft 0.1, 2026-12-08. A new member of the Scala EE family, decided by the owner on 2026-12-08 (14:20 local, "Sonst bin
+Draft 0.2, 2026-12-08. A new member of the Scala EE family, decided by the owner on 2026-12-08 (14:20 local, "Sonst bin
 ich mit allem einverstanden"; `ANJUNAR-STACK-PLAN.md` Q-AS3, item A-M1; audit finding F-AS17). Ids: decisions `ADR-MLn`,
 open questions `Q-MLn`, findings `F-MLn`, requests to others `XR-MLn` (JMail's ids are `-Mn`; `ML` keeps them apart).
 
@@ -360,7 +360,7 @@ them. Their keys are public: they prove nothing outside a test.
 | A connector | `JsseConnector` | the application's (Node.js `net`/`tls`), or the test kit's | the application's, or the test kit's |
 | The test kit | in memory and on a socket with TLS | in memory | in memory |
 | Unit tests | yes | Node.js | the conformance program only (12.2) |
-| Published | yes | yes | no (Q-ML7) |
+| Published | yes | yes | no (Q-ML7, decided) |
 
 ## 12. Checks
 
@@ -440,25 +440,27 @@ Decided here (clear design choices, the owner's rule of 2026-12-08):
 | ADR-ML7 | Defaults as Jakarta Mail where it is safe: one refused recipient sends nothing (`sendPartial = false`), quoted-printable or base64 by Jakarta's rule (6.4); otherwise safer: the EHLO name is the local address literal, not a host name looked up |
 | ADR-ML8 | `Message-ID` and `Date` generated where missing, `prepared()` to store them before the first attempt (6.6) |
 
-Open, for the owner (recommendations in `docs/m1/report.md`):
+The owner's questions. On 2026-12-08 (14:44 local, "Kläre so viel wie möglich selbst … nur wenn es wirklich harte
+entscheidungen sind bitte fragen") the owner left them to this thread; the six below were decided as recommended in
+`docs/m1/report.md`, two stay open:
 
-| Id | Question |
-|---|---|
-| Q-ML1 | Publish `scala-ee-mail-testkit` with the core and smtp? |
-| Q-ML2 | Refuse passwords without TLS where Jakarta sends them (F-ML2)? |
-| Q-ML3 | The stack's move: the port of 12.4 with its mapping of outcomes and its address check (F-ML1, F-ML3, F-ML4)? |
-| Q-ML4 | A submission over the owner's real provider before the release (no server here is independent of this code but Angus's client)? |
-| Q-ML5 | JMail on this core: its `mime` module replaced by `scala-ee-mail`, the two fixes of F-ML6 and F-ML7 (XR-ML1)? |
-| Q-ML6 | SASLprep for SCRAM (only passwords beyond ASCII)? |
-| Q-ML7 | The Scala Native rows: built and checked, not published, as in Scala EE Property? |
-| Q-ML8 | The repository on GitHub (`anjunar/scala-ee-mail`) and its first push? |
+| Id | Question | State |
+|---|---|---|
+| Q-ML1 | Publish `scala-ee-mail-testkit` with the core and smtp? | **Decided:** yes, JVM and Scala.js (`publishedProjects`) |
+| Q-ML2 | Refuse passwords without TLS where Jakarta sends them (F-ML2)? | **Decided:** yes, as built (ADR-ML2) |
+| Q-ML3 | The stack's move: the port of 12.4 with its mapping of outcomes and its address check (F-ML1, F-ML3, F-ML4)? | **Decided:** yes, in the plan's phase C (XR-ML2) |
+| Q-ML4 | A submission over the owner's real provider before the release (no server here is independent of this code but Angus's client)? | Open: the owner's, with his own account, before the release (`docs/release.md` 3) |
+| Q-ML5 | JMail on this core: its `mime` module replaced by `scala-ee-mail`, the two fixes of F-ML6 and F-ML7 (XR-ML1)? | Open: no JMail thread on 2026-12-08; raised with the owner when JMail is worked on next |
+| Q-ML6 | SASLprep for SCRAM (only passwords beyond ASCII)? | **Decided:** not in 1.1 |
+| Q-ML7 | The Scala Native rows: built and checked, not published, as in Scala EE Property? | **Decided:** yes |
+| Q-ML8 | The repository on GitHub (`anjunar/scala-ee-mail`) and its first push? | **Decided:** at the family's 1.1 release, on the owner's word; local until then |
 
 ## 15. Phases
 
 | Phase | Content | State |
 |---|---|---|
 | M1 | Plan item A-M1: the core from JMail's `mime` with a writer, SMTP submission with STARTTLS, AUTH and time-outs, SASL, the test kit, the checks of 12, the pilot of the stack's transport | done 2026-12-08 (`docs/m1/report.md`) |
-| M2 | The stack's move (plan phase C): `ScalaEeTransport` of 12.4 into `features/mail`, the worker's mapping | after Q-ML3 |
+| M2 | The stack's move (plan phase C): `ScalaEeTransport` of 12.4 into `features/mail`, the worker's mapping | decided (Q-ML3); with the stack's phase C |
 
 ## 16. Requests to others
 
