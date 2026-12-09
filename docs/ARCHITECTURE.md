@@ -453,7 +453,7 @@ entscheidungen sind bitte fragen") the owner left them to this thread; the six b
 | Q-ML5 | JMail on this core: its `mime` module replaced by `scala-ee-mail`, the two fixes of F-ML6 and F-ML7 (XR-ML1)? | Open: no JMail thread on 2026-12-08; raised with the owner when JMail is worked on next |
 | Q-ML6 | SASLprep for SCRAM (only passwords beyond ASCII)? | **Decided:** not in 1.1 |
 | Q-ML7 | The Scala Native rows: built and checked, not published, as in Scala EE Property? | **Decided:** yes |
-| Q-ML8 | The repository on GitHub (`anjunar/scala-ee-mail`) and its first push? | **Decided:** at the family's 1.1 release, on the owner's word; local until then |
+| Q-ML8 | The repository on GitHub (`anjunar/scala-ee-mail`) and its first push? | **Decided:** at the family's 1.1 release, on the owner's word; local until then. **Changed 2026-12-09:** the owner had it created earlier, private for now; making it public is the owner's step before the release |
 
 ## 15. Phases
 

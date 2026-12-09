@@ -31,13 +31,14 @@ conformance program on five targets, Angus Mail 2.0.5 as the reference, and the 
 
 What the owner already has for the siblings serves here as well: the verified namespace `com.anjunar` in the Central
 Portal, the Portal user token (`SONATYPE_CENTRAL_USERNAME` and `SONATYPE_CENTRAL_PASSWORD`, or
-`~/.sbt/sonatype_central_credentials`; never committed, the repository is public) and the GPG key. The repository on
-GitHub does not exist yet: it is created at the family's 1.1 release, when the owner says so (Q-ML8).
+`~/.sbt/sonatype_central_credentials`; never committed, the repository will be public) and the GPG key. The repository
+on GitHub, `anjunar/scala-ee-mail` (`master`), exists since 2026-12-09, created on the owner's word ahead of the release
+(Q-ML8); it is private for now, and making it public is the owner's step.
 
 ## 3. Before the release
 
 1. `publishedProjects` as decided on 2026-12-08: the test kit published (Q-ML1), the Native rows not (Q-ML7). The
-   repository on GitHub is created and pushed at the family's 1.1 release, on the owner's word (Q-ML8).
+   repository on GitHub is public (it was created private on 2026-12-09, Q-ML8).
 2. The checks green: `scalaEeMailTests/test` and `scalaEeMailTestsJS/test`, `conformanceCheck`, `nativeLinkCheck`,
    `referenceCheck`, `pilotCheck`, `forbiddenApiCheck` and `apiCheck` (`docs/m1/report.md` has the commands).
 3. Q-ML4: one submission over a real provider with the owner's own account, by the owner.
