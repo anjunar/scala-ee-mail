@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased (1.1.0-SNAPSHOT)
+## 1.1.0 (2026-12-13)
 
 The first version, for the family's 1.1 (item A-M1 of the Anjunar stack plan).
 
