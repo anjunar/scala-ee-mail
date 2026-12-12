@@ -28,7 +28,7 @@ body:
     id: version
     attributes:
       label: Version of Scala EE Mail
-      placeholder: 1.1.0-SNAPSHOT at commit ...
+      placeholder: 1.1.0, or 1.2.0-SNAPSHOT at commit ...
     validations:
       required: true
   - type: dropdown

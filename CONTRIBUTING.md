@@ -28,10 +28,10 @@ them in the pull request with the platform you ran them on.
 
 ## Pull requests
 
-- Branch from `master`, which becomes the first release (1.1.0).
+- Branch from `master`, which is the next minor release (1.2). The branch `1.1.x` takes only fixes for 1.1, and a fix
+  goes to `master` first.
 - A fix brings a test that fails without it. A new feature brings tests for every platform its module is built for.
-- From the first release on, the public API stays binary and TASTy compatible, which `sbt apiCheck` checks with MiMa
-  and TASTy-MiMa.
+- What 1.1 published stays binary and TASTy compatible: `sbt apiCheck` (MiMa and TASTy-MiMa) has to pass.
 - Library code uses no run-time reflection, class loading by name or anything else that a closed world lacks:
   `sbt forbiddenApiCheck` has to pass.
 - A change that a user notices gets an entry at the top of [CHANGELOG.md](CHANGELOG.md), under the version that is not

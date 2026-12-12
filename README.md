@@ -14,15 +14,15 @@ and `InternetAddress`, `SmtpClient` in place of `Session` and `Transport`, an ou
 
 ```scala
 // build.sbt
-libraryDependencies += "com.anjunar" %% "scala-ee-mail-smtp"    % "1.1.0-SNAPSHOT"
-libraryDependencies += "com.anjunar" %% "scala-ee-mail-testkit" % "1.1.0-SNAPSHOT" % Test
+libraryDependencies += "com.anjunar" %% "scala-ee-mail-smtp"    % "1.1.0"
+libraryDependencies += "com.anjunar" %% "scala-ee-mail-testkit" % "1.1.0" % Test
 ```
 
 `scala-ee-mail-smtp` brings `scala-ee-mail`, the messages. Mail needs no plug-in and none of the family's other
 members. It needs Scala 3.9.0 or later; the family is built and checked with sbt 2.1.2 on JDK 25.
 
-Mail has no release yet, so nothing of it is on Maven Central; its first release is the family's 1.1. The branch
-`master` builds 1.1.0-SNAPSHOT: `sbt publishAllLocal` puts it into the local Ivy repository.
+1.1.0 is the current release, on Maven Central under `com.anjunar`. The branch `master` builds the next version's
+snapshot, which is not published: `sbt publishAllLocal` puts it into the local Ivy repository.
 
 ## A first example
 

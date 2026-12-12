@@ -18,4 +18,7 @@ project has one maintainer, so an answer can take some days.
 
 ## Supported versions
 
-Scala EE Mail has no release yet. Fixes go to `master`, which becomes 1.1.0.
+| Version | Security fixes |
+|---|---|
+| 1.1.x | yes, in the next patch release; please use the latest one |
+| `master` (1.2.0-SNAPSHOT) | yes, first of all |
