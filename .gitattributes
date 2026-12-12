@@ -1,0 +1,8 @@
+# Line endings, as in the siblings (Scala EE CDI, Scala EE UI): LF in the repository and in every working tree, on
+# Windows too. The tests' messages are multi-line literals, which a checkout with CRLF changes. This overrides
+# core.autocrlf for this repository.
+* text=auto eol=lf
+
+# Windows command scripts need CRLF.
+*.cmd text eol=crlf
+*.bat text eol=crlf
