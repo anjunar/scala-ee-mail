@@ -1,9 +1,30 @@
 # Scala EE Mail
 
-MIME messages and SMTP submission for Scala 3, without Jakarta Mail, on the JVM, Scala.js and Scala Native. The member
-of the Scala EE family that takes Jakarta Mail's place in the Anjunar stack: a message with a text and an HTML version,
-attachments and inline images, its own `Message-ID`, submitted over STARTTLS or implicit TLS with AUTH and time-outs,
-and an outcome a retrying worker can act on without guessing.
+MIME messages and SMTP submission for Scala 3, in pure Scala on the JVM, Scala.js and Scala Native: a message with a
+text and an HTML version, attachments and inline images and its own `Message-ID`, submitted to a relay over STARTTLS
+or implicit TLS with AUTH and time-outs, and an outcome a retrying worker can act on without guessing.
+
+Mail is a member of the [Scala EE family](https://docs.anjunar.com/en/start/family), Jakarta EE's concepts in Scala 3,
+where it stands in for Jakarta Mail. The API is Scala's own: `Mail`, `Body` and `Mailbox` in place of `MimeMessage`
+and `InternetAddress`, `SmtpClient` in place of `Session` and `Transport`, an outcome value in place of exceptions.
+
+**Documentation: [docs.anjunar.com/en/guides/mail](https://docs.anjunar.com/en/guides/mail)**
+
+## Adding it to a build
+
+```scala
+// build.sbt
+libraryDependencies += "com.anjunar" %% "scala-ee-mail-smtp"    % "1.1.0-SNAPSHOT"
+libraryDependencies += "com.anjunar" %% "scala-ee-mail-testkit" % "1.1.0-SNAPSHOT" % Test
+```
+
+`scala-ee-mail-smtp` brings `scala-ee-mail`, the messages. Mail needs no plug-in and none of the family's other
+members. It needs Scala 3.9.0 or later; the family is built and checked with sbt 2.1.2 on JDK 25.
+
+Mail has no release yet, so nothing of it is on Maven Central; its first release is the family's 1.1. The branch
+`master` builds 1.1.0-SNAPSHOT: `sbt publishAllLocal` puts it into the local Ivy repository.
+
+## A first example
 
 ```scala
 import com.anjunar.scalaee.mail.{Body, Mail, Mailbox}
@@ -12,16 +33,16 @@ import com.anjunar.scalaee.mail.smtp.{Security, SmtpClient, SmtpSettings, Submis
 import com.anjunar.scalaee.mail.smtp.jvm.JsseConnector
 
 val mail = Mail(
-  from    = Mailbox("Anjunar", "noreply@example.org"),
+  from    = Mailbox("Notes", "noreply@example.org"),
   to      = Seq(Mailbox("ada@example.org")),
-  subject = "Bestätigen Sie Ihre E-Mail-Adresse",
-  body    = Body.alternative(Body.text("Grüße aus Köln!"), Body.html("<p>Grüße aus <b>Köln</b>!</p>"))
+  subject = "Confirm your address",
+  body    = Body.alternative(Body.text("Open https://example.org/confirm/42"), Body.html("""<p><a href="https://example.org/confirm/42">Confirm</a></p>"""))
 ).prepared() // Date and Message-ID fixed: store the mail, and every retry sends the same Message-ID
 
 val client = SmtpClient(
-  SmtpSettings("smtp.example.org", 587, Security.StartTls,
-    Some(Credential.Password("noreply@example.org", secret)), Timeouts.all(10_000)),
-  JsseConnector())
+  SmtpSettings("smtp.example.org", 587, Security.StartTls, Some(Credential.Password("noreply@example.org", secret)), Timeouts.all(10_000)),
+  JsseConnector() // sockets and TLS from the JDK; the server's certificate and host name are checked
+)
 
 client.send(mail) match
   case Submission.Accepted(id, _, _)        => // the relay has it
@@ -30,28 +51,42 @@ client.send(mail) match
   case Submission.Unknown(f)                => // the end of the message went out and no reply came: do not retry blindly
 ```
 
-Passwords go only over TLS (SCRAM-SHA-256 excepted, which never sends one); the server's certificate and host name are
-checked; `JsseConnector(allowAddress = …)` resolves a host once and connects only to an address it checked.
+A password goes only over TLS (SCRAM-SHA-256 excepted, which never sends one). In a test the connector is the test
+kit's, `TestSmtpServer(ServerConfig(...)).connector`: an SMTP server in memory that records what it received and goes
+wrong on purpose where a test asks for it.
 
 ## Modules
 
-| Artifact | What | Platforms |
-|---|---|---|
-| `scala-ee-mail` | `Mail`, `Body`, `Mailbox`; writing and reading MIME (RFC 5322, 2045 to 2047, 2183, 2231, 6532) | JVM, Scala.js, Scala Native |
-| `scala-ee-mail-smtp` | `SmtpClient`: STARTTLS, implicit TLS, AUTH (OAUTHBEARER, XOAUTH2, SCRAM-SHA-256, PLAIN, LOGIN), PIPELINING, SIZE, 8BITMIME, SMTPUTF8; `JsseConnector` on the JVM | JVM, Scala.js, Scala Native |
-| `scala-ee-mail-testkit` | An SMTP server for tests: in memory on every platform, on a socket with TLS on the JVM, with injectable faults | JVM, Scala.js, Scala Native |
+| Artifact | Contents |
+|---|---|
+| `scala-ee-mail` | `Mail`, `Body`, `Mailbox`; writing and reading MIME (RFC 5322, 2045 to 2047, 2183, 2231, 6532) |
+| `scala-ee-mail-smtp` | `SmtpClient`: STARTTLS, implicit TLS, AUTH (OAUTHBEARER, XOAUTH2, SCRAM-SHA-256, PLAIN, LOGIN), PIPELINING, SIZE, 8BITMIME, SMTPUTF8; `JsseConnector` on the JVM |
+| `scala-ee-mail-testkit` | an SMTP server for tests: in memory on every platform, on a socket with TLS on the JVM, with injectable faults |
 
 The published rows are the JVM's and Scala.js's; the Scala Native rows are built and checked
-(`docs/ARCHITECTURE.md` 11).
+(architecture, section 11).
 
-```scala
-libraryDependencies += "com.anjunar" %% "scala-ee-mail-smtp" % "1.1.0-SNAPSHOT"
-libraryDependencies += "com.anjunar" %% "scala-ee-mail-testkit" % "1.1.0-SNAPSHOT" % Test
-```
+## Documentation
 
-## Building
+The family's documentation is one site, [docs.anjunar.com](https://docs.anjunar.com/en). It describes the 1.1 line.
 
-sbt 2.1.2, Scala 3.9.0. From PowerShell:
+* [Mail guide](https://docs.anjunar.com/en/guides/mail): a message, sending, outcomes, testing, reading a message, a
+  queue that retries.
+* [Tutorial, chapter 5](https://docs.anjunar.com/en/tutorial/accounts): registration and a new password by mail in a
+  complete application.
+* Reference: [modules](https://docs.anjunar.com/en/reference/modules).
+
+In this repository:
+
+| Document | For |
+|---|---|
+| [Architecture](docs/ARCHITECTURE.md) | the design, its decisions and the platforms |
+| [Report](docs/m1/report.md) | the checks and their results |
+| [Changelog](CHANGELOG.md), [release](docs/release.md) | what each release brings; the owner's steps to publish |
+
+## Building from source
+
+sbt 2.1.2, Scala 3.9.0, JDK 25, Node.js for Scala.js, clang for Scala Native. From PowerShell:
 
 ```powershell
 sbt --server -batch "scalaEeMailTests/test; scalaEeMailTestsJS/test"
@@ -61,9 +96,6 @@ sbt --server -batch "scalaEeMailTests/test; scalaEeMailTestsJS/test"
 sbt --server -batch "conformanceCheck; nativeLinkCheck; referenceCheck; pilotCheck; forbiddenApiCheck; apiCheck"
 ```
 
-`publishAllLocal` puts the published modules into the local Ivy repository. `docs/ARCHITECTURE.md` describes the
-design, `docs/m1/report.md` the checks and their results, `docs/release.md` the release.
+## Licence
 
-## Status
-
-`1.1.0-SNAPSHOT`, not released: the first release is the family's 1.1. MIT licence.
+MIT ([LICENSE](LICENSE)).
