@@ -1,0 +1,51 @@
+name: Bug
+description: Something does not work as the documentation says.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for the report. If it is about a vulnerability, please stop here and follow the [security policy](https://github.com/anjunar/scala-ee-mail/security/policy).
+  - type: textarea
+    id: what
+    attributes:
+      label: What happens, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: How can it be reproduced?
+      description: The smallest code that shows it, with the lines of build.sbt that matter, or a link to a repository.
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Compiler output, log or stack trace
+      render: text
+  - type: input
+    id: version
+    attributes:
+      label: Version of Scala EE Mail
+      placeholder: 1.1.0-SNAPSHOT at commit ...
+    validations:
+      required: true
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform
+      multiple: true
+      options:
+        - JVM
+        - GraalVM native image
+        - Scala.js on Node.js
+        - Scala Native
+        - At build time (compiler or sbt plug-in)
+    validations:
+      required: true
+  - type: input
+    id: tools
+    attributes:
+      label: Scala, sbt, JDK and operating system
+      placeholder: Scala 3.9.0, sbt 2.1.2, GraalVM for JDK 25, Linux
