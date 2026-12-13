@@ -23,8 +23,7 @@ change that departs from a decision says so and changes the document too.
 [Building from source](README.md#building-from-source) in the README names the tools and the commands. Scala EE Mail
 builds on no other member of the family.
 
-There is no continuous integration in this repository yet. Run the README's checks that your change touches, and name
-them in the pull request with the platform you ran them on.
+[GitHub Actions](.github/workflows/ci.yml) runs the checks for every pull request, on Linux.
 
 ## Pull requests
 
