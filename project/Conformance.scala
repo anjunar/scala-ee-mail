@@ -126,7 +126,9 @@ object Conformance {
     val javaExe = file(sys.props("java.home")) / "bin" / "java"
     val cp      = jvmClasspath.map(_.getAbsolutePath).mkString(java.io.File.pathSeparator)
     val argFile = out / "jvm.args"
-    IO.write(argFile, Seq("-cp", cp, mainClass).map(a => "\"" + a.replace("\\", "\\\\") + "\"").mkString("\n"))
+    // The program prints as UTF-8 on every platform; without it Windows writes its own code page, and the golden file of
+    // the reference check once held the replacement characters of that.
+    IO.write(argFile, Seq("-Dstdout.encoding=UTF-8", "-cp", cp, mainClass).map(a => "\"" + a.replace("\\", "\\\\") + "\"").mkString("\n"))
     val runs = mutable.ArrayBuffer.empty[(String, Seq[String])]
     runs += "jvm" -> exec("jvm", Seq(javaExe.getAbsolutePath, "@" + argFile.getAbsolutePath), out, log)
     for ((label, main) <- js) runs += label -> exec(label, Seq("node", main.getAbsolutePath), out, log)
