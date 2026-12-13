@@ -33,10 +33,9 @@ jobs:
           java-version: '25'
           distribution: 'graalvm'
           github-token: ${{ secrets.GITHUB_TOKEN }}
-          cache: 'sbt'
 
       - name: Node.js 26
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@v7
         with:
           node-version: '26'
 
@@ -46,7 +45,19 @@ jobs:
           sbt-runner-version: 2.1.2
           disk-cache: false
 
-      # Maven Central answers with HTTP 429 when many runs start at once; a later try gets the rest.
+      # What sbt downloads, kept between the runs. The key leaves version.sbt out, and an older cache is better than none:
+      # Maven Central answers with HTTP 429 when many jobs fetch everything at once.
+      - name: Cache of the downloads
+        id: cache
+        uses: actions/cache/restore@v6
+        with:
+          path: |
+            ~/.sbt/boot
+            ~/.cache/coursier
+          key: sbt-${{ runner.os }}-${{ hashFiles('build.sbt', 'project/*.sbt', 'project/build.properties') }}
+          restore-keys: sbt-${{ runner.os }}-
+
+      # The tries after a 429 get what the earlier ones did not.
       - name: Dependencies
         id: dependencies
         run: |
@@ -81,6 +92,15 @@ jobs:
         env:
           SCALA_EE_API_BASELINE: '1.1.0'
         run: sbt --server -batch "apiCheck"
+
+      - name: Keep the downloads
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' && steps.cache.outputs.cache-hit != 'true' }}
+        uses: actions/cache/save@v6
+        with:
+          path: |
+            ~/.sbt/boot
+            ~/.cache/coursier
+          key: ${{ steps.cache.outputs.cache-primary-key }}
 
       - name: Logs of a failed run
         if: failure()
