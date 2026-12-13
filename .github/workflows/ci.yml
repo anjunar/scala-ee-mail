@@ -1,0 +1,93 @@
+# Continuous integration on Linux: the README's checks, on HotSpot, Node.js, as a native image and with Scala Native.
+# Mail builds on no other member of the family. Each step is an sbt of its own (`sbt --server -batch`, no thin
+# client), and runs even if an earlier one failed, so that one run names every failing check.
+name: CI
+
+on:
+  push:
+    # Branches only: a release's tag names a commit that its branch has checked already.
+    branches: ['**']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# A newer push to the same branch ends the older run.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    name: checks (ubuntu-latest)
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Check out
+        uses: actions/checkout@v7
+
+      - name: GraalVM for JDK 25 with native-image
+        uses: graalvm/setup-graalvm@v1
+        with:
+          java-version: '25'
+          distribution: 'graalvm'
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          cache: 'sbt'
+
+      - name: Node.js 26
+        uses: actions/setup-node@v6
+        with:
+          node-version: '26'
+
+      - name: sbt launcher
+        uses: sbt/setup-sbt@v1
+        with:
+          sbt-runner-version: 2.1.2
+          disk-cache: false
+
+      # Maven Central answers with HTTP 429 when many runs start at once; a later try gets the rest.
+      - name: Dependencies
+        id: dependencies
+        run: |
+          for pause in 60 120 240 0; do
+            sbt --server -batch update && exit 0
+            sleep $pause
+          done
+          exit 1
+
+      - name: Unit tests, JVM and Node.js
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
+        run: sbt --server -batch "scalaEeMailTests/testFull; scalaEeMailTestsJS/testFull"
+
+      - name: The conformance program on the JVM, Node.js and as a native image
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
+        run: sbt --server -batch "conformanceCheck"
+
+      - name: The conformance program with Scala Native
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
+        run: sbt --server -batch "nativeLinkCheck"
+
+      - name: Against Angus Mail, and the pilot
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
+        run: sbt --server -batch "referenceCheck; pilotCheck"
+
+      - name: Forbidden APIs
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
+        run: sbt --server -batch "forbiddenApiCheck"
+
+      - name: API check against 1.1.0, the release on Maven Central (MiMa, TASTy-MiMa)
+        if: ${{ !cancelled() && steps.dependencies.outcome == 'success' }}
+        env:
+          SCALA_EE_API_BASELINE: '1.1.0'
+        run: sbt --server -batch "apiCheck"
+
+      - name: Logs of a failed run
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: logs
+          path: |
+            target/m*/**/*.txt
+            target/m*/**/*.log
+          if-no-files-found: ignore
