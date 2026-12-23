@@ -57,6 +57,10 @@ A password goes only over TLS (SCRAM-SHA-256 excepted, which never sends one). I
 kit's, `TestSmtpServer(ServerConfig(...)).connector`: an SMTP server in memory that records what it received and goes
 wrong on purpose where a test asks for it.
 
+A mail that must go out if, and only if, a database's transaction commits is the work of
+[Scala EE Transaction](https://github.com/anjunar/scala-ee-transaction): its `TransactionalMailer` keeps the mail in the
+database until the relay has it, and tries again when the relay was away, also after a restart.
+
 ## Modules
 
 | Artifact | Contents |
@@ -74,6 +78,8 @@ The family's documentation is one site, [docs.anjunar.com](https://docs.anjunar.
 
 * [Mail guide](https://docs.anjunar.com/en/guides/mail): a message, sending, outcomes, testing, reading a message, a
   queue that retries.
+* [Transaction guide](https://github.com/anjunar/scala-ee-docs/blob/master/content/en/guides/transaction/index.md):
+  a mail and the change it reports, together or not at all.
 * [Tutorial, chapter 5](https://docs.anjunar.com/en/tutorial/accounts): registration and a new password by mail in a
   complete application.
 * Reference: [modules](https://docs.anjunar.com/en/reference/modules).
