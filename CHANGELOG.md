@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.0.0 (2026-12-28)
+
+- Release the JVM and Scala.js mail libraries with the Scala EE 2.0 family.
+
 ## 1.1.0 (2026-12-13)
 
 The first version, for the family's 1.1 (item A-M1 of the Anjunar stack plan).
