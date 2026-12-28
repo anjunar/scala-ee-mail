@@ -16,8 +16,8 @@ The family's entry on GitHub, with a link to every library: [anjunar/scala-ee](h
 
 ```scala
 // build.sbt
-libraryDependencies += "com.anjunar" %% "scala-ee-mail-smtp"    % "1.1.0"
-libraryDependencies += "com.anjunar" %% "scala-ee-mail-testkit" % "1.1.0" % Test
+libraryDependencies += "com.anjunar" %% "scala-ee-mail-smtp"    % "2.0.0"
+libraryDependencies += "com.anjunar" %% "scala-ee-mail-testkit" % "2.0.0" % Test
 ```
 
 `scala-ee-mail-smtp` brings `scala-ee-mail`, the messages. Mail needs no plug-in and none of the family's other
